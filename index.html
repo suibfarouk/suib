@@ -1,933 +1,402 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+﻿<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suib Media — Tech Lifestyle Creator | Suib Farouk</title>
-    <meta name="description" content="Tech Lifestyle Creator media kit of Suib Farouk (Suib Media), Malaysia. 328K+ followers and 2.4M+ recent views across tech, EV, and automotive campaigns.">
-    <link rel="canonical" href="https://www.suibmedia.com/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suib Media — Tech Lifestyle Creator | Official Media Kit</title>
+  <meta name="description" content="Official media kit of Suib Farouk (Suib Media). Tech, EV & automotive creator in Malaysia with 328,246+ followers across 5 platforms." />
+  <link rel="canonical" href="https://www.suibmedia.com/" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.suibmedia.com/">
-    <meta property="og:title" content="Suib Media — Tech Lifestyle Creator">
-    <meta property="og:description" content="Official media kit & portfolio of Suib Farouk (Suib Media). 16+ global tech, EV & automotive brands.">
-    <meta property="og:image" content="https://www.suibmedia.com/logo.png">
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Suib Media — Tech Lifestyle Creator" />
+  <meta property="og:description" content="Trusted by 16+ global tech, EV & automotive brands across 328,246+ followers." />
+  <meta property="og:url" content="https://www.suibmedia.com/" />
+  <meta property="og:image" content="https://www.suibmedia.com/logo.png?v=2" />
 
-    <!-- Schema JSON-LD -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Suib Farouk",
-      "alternateName": "Suib Media",
-      "jobTitle": "Tech Lifestyle Creator",
-      "url": "https://www.suibmedia.com/",
-      "sameAs": [
-        "https://collshp.com/suibfarouk?view=storefront"
-      ]
+  <!-- JSON-LD Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Suib Farouk",
+    "alternateName": "Suib Media",
+    "url": "https://www.suibmedia.com/",
+    "image": "https://www.suibmedia.com/logo.png?v=2",
+    "jobTitle": "Tech Lifestyle Creator",
+    "email": "mailto:suibmedia@gmail.com",
+    "telephone": "+601155556521",
+    "sameAs": [
+      "https://collshp.com/suibfarouk?view=storefront"
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html, body {
+      background-color: #0b0b0d;
+      color: #f4f4f5;
+      overflow-x: clip;
     }
-    </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        obsidian: '#09090B',
-                        surface: '#121214',
-                        surfaceLight: '#18181B',
-                        shopee: '#EE4D2D',
-                    }
-                }
-            }
-        }
-    </script>
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 32s linear infinite;
+    }
 
-    <style>
-        body {
-            background-color: #09090B;
-            color: #F4F4F5;
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        .hero-glow {
-            background: radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.08) 0%, rgba(161, 161, 170, 0.03) 38%, transparent 72%);
-        }
-
-        .glass-card {
-            background: rgba(18, 18, 20, 0.78);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            transition: border-color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-        }
-
-        .glass-card:hover {
-            border-color: rgba(255, 255, 255, 0.26);
-            box-shadow: 0 24px 60px -24px rgba(255, 255, 255, 0.09);
-        }
-
-        .glass-nav {
-            background: rgba(9, 9, 11, 0.82);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-        }
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px) scale(0.985);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-            will-change: opacity, transform;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        @keyframes marquee {
-            0% { transform: translateX(0%); }
-            100% { transform: translateX(-50%); }
-        }
-
-        .animate-marquee {
-            display: flex;
-            width: max-content;
-            animation: marquee 32s linear infinite;
-            will-change: transform;
-        }
-
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
-
-        .text-gradient {
-            background: linear-gradient(180deg, #FFFFFF 0%, #A1A1AA 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .text-gradient-silver {
-            background: linear-gradient(135deg, #FFFFFF 0%, #E4E4E7 45%, #71717A 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .modal-backdrop {
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .modal-backdrop.open {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        .modal-panel {
-            opacity: 0;
-            transform: translateY(24px) scale(0.96);
-            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .modal-backdrop.open .modal-panel {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #09090B; }
-        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
-    </style>
+    .marquee-mask {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 32px, #000 calc(100% - 32px), transparent 100%);
+    }
+  </style>
 </head>
-<body class="selection:bg-white/20 selection:text-white">
+<body class="font-sans antialiased selection:bg-[#EE4D2D]/30 selection:text-white">
+  <div class="relative min-h-screen w-full overflow-x-clip">
+    <!-- Subtle Ambient Glow -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -z-10 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-white/[0.04] blur-3xl"></div>
 
-    <!-- 1. Floating Navigation -->
-    <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-6">
-        <nav class="glass-nav max-w-6xl mx-auto rounded-full px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between shadow-2xl">
-            <a href="#home" class="flex items-center gap-2.5 group">
-                <div class="bg-white/10 border border-white/15 rounded-full flex items-center justify-center h-8 w-8 sm:h-9 sm:w-9 shrink-0 overflow-hidden group-hover:bg-white/20 transition relative">
-                    <img src="logo.png?v=2" alt="Suib Media Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="hidden items-center justify-center w-full h-full text-white font-bold text-[11px] sm:text-xs tracking-tighter">SM</span>
-                </div>
-                <div class="leading-tight">
-                    <span class="block font-bold tracking-wider text-xs sm:text-sm text-white">SUIB MEDIA</span>
-                    <span class="hidden sm:block text-[10px] text-zinc-400 font-medium tracking-wide">Suib Farouk &bull; Tech Lifestyle Creator</span>
-                </div>
-            </a>
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div class="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/10 bg-[#121215]/85 px-3.5 py-2.5 backdrop-blur-md sm:px-5 sm:py-3">
+        <a href="#" class="flex items-center gap-2.5 shrink-0">
+          <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white text-xs font-bold text-black">
+            <img
+              src="logo.png?v=2"
+              alt="Suib Media"
+              class="h-full w-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="hidden h-full w-full items-center justify-center text-[11px] font-extrabold tracking-tight">SM</span>
+          </div>
+          <div class="leading-tight">
+            <div class="text-xs font-bold tracking-wider text-white sm:text-sm">SUIB MEDIA</div>
+            <div class="hidden text-[10px] text-zinc-400 sm:block">Suib Farouk • Tech Lifestyle Creator</div>
+          </div>
+        </a>
 
-            <div class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
-                <a href="#stats" class="hover:text-white transition-colors">Analytics</a>
-                <a href="#platforms" class="hover:text-white transition-colors">Platforms</a>
-                <a href="#audience" class="hover:text-white transition-colors">Audience</a>
-                <a href="#portfolio" class="hover:text-white transition-colors">Campaigns</a>
-                <a href="#packages" class="hover:text-white transition-colors">Packages</a>
-                <a href="news.html" class="text-white hover:text-zinc-300 transition-colors flex items-center gap-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#EE4D2D]"></span>Berita
-                </a>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <a href="news.html" class="md:hidden text-xs font-semibold px-3 py-2 rounded-full border border-white/15 bg-white/[0.06] text-white hover:bg-white/15 transition">
-                    Berita
-                </a>
-                <a href="#contact" class="bg-white text-black hover:bg-zinc-200 transition-all text-xs sm:text-sm font-semibold px-3.5 sm:px-5 py-2 rounded-full shadow-lg">
-                    Book Campaign
-                </a>
-                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden text-zinc-300 hover:text-white p-2 rounded-full border border-white/10">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                    </svg>
-                </button>
-            </div>
+        <nav class="hidden items-center gap-6 md:text-sm lg:text-[15px] font-medium text-zinc-300 md:flex">
+          <a href="#analytics" class="hover:text-white transition">Analytics</a>
+          <a href="#platforms" class="hover:text-white transition">Platforms</a>
+          <a href="#audience" class="hover:text-white transition">Audience</a>
+          <a href="#campaigns" class="hover:text-white transition">Campaigns</a>
+          <a href="#packages" class="hover:text-white transition">Packages</a>
+          <a href="news.html" class="flex items-center gap-1.5 text-zinc-200 hover:text-white transition">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#EE4D2D]"></span>Berita
+          </a>
         </nav>
 
-        <div id="mobile-menu" class="hidden md:hidden glass-nav max-w-6xl mx-auto mt-2 rounded-2xl p-2.5 flex-col gap-1 text-sm font-medium text-zinc-300 shadow-2xl">
-            <a href="#stats" class="mobile-link py-2 px-4 rounded-xl hover:bg-white/5 hover:text-white transition">Analytics</a>
-            <a href="#platforms" class="mobile-link py-2 px-4 rounded-xl hover:bg-white/5 hover:text-white transition">Platforms</a>
-            <a href="#audience" class="mobile-link py-2 px-4 rounded-xl hover:bg-white/5 hover:text-white transition">Audience</a>
-            <a href="#portfolio" class="mobile-link py-2 px-4 rounded-xl hover:bg-white/5 hover:text-white transition">Campaigns</a>
-            <a href="#packages" class="mobile-link py-2 px-4 rounded-xl hover:bg-white/5 hover:text-white transition">Packages</a>
-            <a href="news.html" class="mobile-link py-2 px-4 rounded-xl bg-white/[0.05] text-white font-semibold transition flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#EE4D2D]"></span>Berita Tech
-            </a>
+        <div class="flex items-center gap-2">
+          <a href="news.html" class="rounded-full border border-white/15 px-3 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10 md:hidden">
+            Berita
+          </a>
+          <a href="https://wa.me/601155556521" target="_blank" rel="noopener" class="rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold text-black hover:bg-zinc-200 transition sm:px-5 sm:py-2 sm:text-xs">
+            Book Campaign
+          </a>
+          <button id="menuBtn" type="button" aria-label="Menu" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-zinc-200 md:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
         </div>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobileMenu" class="mx-auto mt-2 hidden max-w-6xl rounded-2xl border border-white/10 bg-[#121215]/95 p-3 backdrop-blur-md md:hidden">
+        <div class="grid grid-cols-2 gap-2 text-xs font-medium text-zinc-200">
+          <a href="#analytics" class="rounded-xl px-3 py-2 hover:bg-white/10">Analytics</a>
+          <a href="#platforms" class="rounded-xl px-3 py-2 hover:bg-white/10">Platforms</a>
+          <a href="#audience" class="rounded-xl px-3 py-2 hover:bg-white/10">Audience</a>
+          <a href="#campaigns" class="rounded-xl px-3 py-2 hover:bg-white/10">Campaigns</a>
+          <a href="#packages" class="rounded-xl px-3 py-2 hover:bg-white/10">Packages</a>
+          <a href="news.html" class="rounded-xl px-3 py-2 text-[#ff7a59] hover:bg-white/10">Berita Tech</a>
+        </div>
+      </div>
     </header>
 
-    <!-- 2. Hero Section -->
-    <section id="home" class="relative min-h-[76vh] sm:min-h-[88vh] flex items-center justify-center pt-28 sm:pt-32 pb-12 sm:pb-20 px-4 sm:px-6 overflow-hidden">
-        <div class="absolute inset-0 hero-glow pointer-events-none"></div>
-        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[320px] bg-white/[0.04] rounded-full blur-[140px] pointer-events-none"></div>
-
-        <div class="max-w-4xl mx-auto w-full text-center relative z-10 reveal active">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] sm:text-xs font-medium text-zinc-300 mb-6 sm:mb-8">
-                <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                Suib Media &bull; Malaysia
-            </div>
-
-            <h1 class="text-4xl sm:text-7xl lg:text-8xl font-black tracking-tight leading-[1.06] text-gradient">
-                Tech Lifestyle<br>
-                <span class="text-gradient-silver">Creator.</span>
-            </h1>
-
-            <p class="mt-5 sm:mt-7 text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                Official media kit of <strong class="text-white">Suib Farouk (Suib Media)</strong>. Trusted by <strong class="text-white">16+ global tech, EV &amp; automotive brands</strong> to turn complex specs into high-retention stories &amp; real product sales across <strong class="text-white">328,246+ followers</strong>.
-            </p>
-
-            <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-xl mx-auto">
-                <a href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer"
-                   class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-[#EE4D2D] hover:bg-[#d73f21] text-white font-bold text-sm sm:text-base transition-all shadow-xl shadow-[#EE4D2D]/25 flex items-center justify-center gap-2.5">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                    </svg>
-                    Beli Harga Promo Di Sini
-                </a>
-                <a data-wa-link href="#contact" target="_blank" rel="noopener noreferrer"
-                   class="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white text-black font-semibold text-sm sm:text-base hover:bg-zinc-200 transition-all shadow-xl">
-                    Book a Campaign
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. 16-Brand Client Marquee -->
-    <section class="py-8 sm:py-12 border-y border-white/[0.06] bg-surface/50 overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 text-center mb-4 sm:mb-7">
-            <p class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-zinc-500 font-semibold">
-                Trusted by 16+ Global Tech, Automotive &amp; Smart Lifestyle Brands
-            </p>
+    <main>
+      <!-- Hero Section (Mobile 2x, Desktop 3x Padding) -->
+      <section class="mx-auto max-w-4xl px-5 text-center sm:px-6 pt-28 pb-24 sm:pt-40 sm:pb-32">
+        <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-zinc-300"></span>
+          Suib Media • Malaysia
         </div>
 
-        <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-            <div class="animate-marquee flex items-center gap-10 sm:gap-16 text-zinc-500 font-extrabold text-base sm:text-2xl tracking-wider whitespace-nowrap px-6">
-                <span class="hover:text-white transition-colors">GAC AION</span>
-                <span class="hover:text-white transition-colors">HONOR</span>
-                <span class="hover:text-white transition-colors">HUAWEI</span>
-                <span class="hover:text-white transition-colors">GOOGLE</span>
-                <span class="hover:text-white transition-colors">SAMSUNG</span>
-                <span class="hover:text-white transition-colors">OPPO</span>
-                <span class="hover:text-white transition-colors">TECNO</span>
-                <span class="hover:text-white transition-colors">INFINIX</span>
-                <span class="hover:text-white transition-colors">MSI</span>
-                <span class="hover:text-white transition-colors">70MAI</span>
-                <span class="hover:text-white transition-colors">SSCUS</span>
-                <span class="hover:text-white transition-colors">TECHLIFE</span>
-                <span class="hover:text-white transition-colors">COROS</span>
-                <span class="hover:text-white transition-colors">NOTHING</span>
-                <span class="hover:text-white transition-colors">CMF</span>
-                <span class="hover:text-white transition-colors">DDPAI</span>
-                <span class="hover:text-white transition-colors">GAC AION</span>
-                <span class="hover:text-white transition-colors">HONOR</span>
-                <span class="hover:text-white transition-colors">HUAWEI</span>
-                <span class="hover:text-white transition-colors">GOOGLE</span>
-                <span class="hover:text-white transition-colors">SAMSUNG</span>
-                <span class="hover:text-white transition-colors">OPPO</span>
-                <span class="hover:text-white transition-colors">TECNO</span>
-                <span class="hover:text-white transition-colors">INFINIX</span>
-                <span class="hover:text-white transition-colors">MSI</span>
-                <span class="hover:text-white transition-colors">70MAI</span>
-                <span class="hover:text-white transition-colors">SSCUS</span>
-                <span class="hover:text-white transition-colors">TECHLIFE</span>
-                <span class="hover:text-white transition-colors">COROS</span>
-                <span class="hover:text-white transition-colors">NOTHING</span>
-                <span class="hover:text-white transition-colors">CMF</span>
-                <span class="hover:text-white transition-colors">DDPAI</span>
-            </div>
+        <h1 class="mt-5 text-[42px] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.06]">
+          Tech Lifestyle<br />Creator.
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-zinc-300 sm:text-lg">
+          Official media kit of <strong class="text-white">Suib Farouk (Suib Media)</strong>. Trusted by
+          <strong class="text-white">16+ global tech, EV &amp; automotive brands</strong> to turn complex specs into
+          high-retention stories &amp; real product sales across <strong class="text-white">328,246+ followers</strong>.
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <a
+            href="https://collshp.com/suibfarouk?view=storefront"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#EE4D2D] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#d94326] sm:text-base transition-all duration-300 shadow-[0_0_24px_rgba(238,77,45,0.55)] hover:shadow-[0_0_34px_rgba(238,77,45,0.80)] shadow-[0_0_28px_rgba(238,77,45,0.75)] hover:shadow-[0_0_40px_rgba(238,77,45,0.95)]"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m12-9l2 9M9 22a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+            </svg>
+            Beli Harga Promo Di Sini
+          </a>
+          <a
+            href="https://wa.me/601155556521"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center justify-center rounded-full bg-[#25D366] hover:bg-[#1ebe57] px-7 py-3.5 text-sm text-[#0b0b0d] font-bold sm:text-base shadow-[0_0_24px_rgba(37,211,102,0.55)] hover:shadow-[0_0_34px_rgba(37,211,102,0.80)] transition-all duration-300 shadow-[0_0_24px_rgba(37,211,102,0.55)] hover:shadow-[0_0_34px_rgba(37,211,102,0.80)] shadow-[0_0_24px_rgba(37,211,102,0.55)] hover:shadow-[0_0_34px_rgba(37,211,102,0.80)]"
+          >
+            Book a Campaign
+          </a>
         </div>
-    </section>
+      </section>
 
-    <!-- 4. Performance Metrics -->
-    <section id="stats" class="py-12 sm:py-28 px-4 sm:px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center max-w-2xl mx-auto mb-7 sm:mb-14">
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Performance Metrics</span>
-                <h2 class="mt-2 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    Verified Reach &amp; Impact.
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between">
-                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">Total Followers (5 Apps)</span>
-                    <div class="mt-3 sm:mt-6">
-                        <p class="text-2xl sm:text-5xl font-black text-white tracking-tight">
-                            <span class="counter" data-target="328246" data-comma="true">0</span>+
-                        </p>
-                        <p class="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-zinc-400 leading-snug">
-                            TT 300.2K &bull; IG 13.7K &bull; FB 11K &bull; TH 1.9K &bull; YT 1.5K
-                        </p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 flex flex-col justify-between border-white/25 bg-white/[0.05]">
-                    <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-200">Recent Views</span>
-                    <div class="mt-3 sm:mt-6">
-                        <p class="text-2xl sm:text-5xl font-black text-gradient-silver tracking-tight">
-                            <span class="counter" data-target="2.4" data-decimals="1">0</span>M+
-                        </p>
-                        <p class="mt-1.5 sm:mt-2 text-[10px] sm:text-xs text-zinc-400 leading-snug">
-                            TH 2.3M &bull; IG 72.4K &bull; TT 36.3K &bull; YT 17.9K
-                        </p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-8 col-span-2 lg:col-span-1 flex items-center justify-between lg:flex-col lg:items-start lg:justify-between">
-                    <div>
-                        <span class="text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-zinc-400">Total TikTok Likes</span>
-                        <p class="mt-1 lg:mt-6 text-2xl sm:text-5xl font-black text-white tracking-tight">
-                            <span class="counter" data-target="3.9" data-decimals="1">0</span>M+
-                        </p>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-zinc-300 font-medium text-right lg:text-left">
-                        High Organic Trust
-                    </p>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl px-3.5 py-3 sm:p-6 col-span-2 lg:col-span-3">
-                    <div class="grid grid-cols-4 gap-2 sm:gap-6 text-center divide-x divide-white/10">
-                        <div class="px-1">
-                            <p class="text-xs sm:text-2xl font-extrabold text-white">+224.1%</p>
-                            <p class="text-[9px] sm:text-xs text-zinc-400 mt-0.5 truncate">TT Viewers</p>
-                        </div>
-                        <div class="px-1">
-                            <p class="text-xs sm:text-2xl font-extrabold text-white">+5.6%</p>
-                            <p class="text-[9px] sm:text-xs text-zinc-400 mt-0.5 truncate">TT Shares</p>
-                        </div>
-                        <div class="px-1">
-                            <p class="text-xs sm:text-2xl font-extrabold text-white">+50%</p>
-                            <p class="text-[9px] sm:text-xs text-zinc-400 mt-0.5 truncate">YT Subs</p>
-                        </div>
-                        <div class="px-1">
-                            <p class="text-xs sm:text-2xl font-extrabold text-white">914 Hrs</p>
-                            <p class="text-[9px] sm:text-xs text-zinc-400 mt-0.5 truncate">YT Watch</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+      <!-- Trusted Brands Marquee (Animation Active) -->
+      <section class="border-y border-white/10 bg-white/[0.02] py-5 sm:py-6">
+        <p class="px-4 text-center text-[11px] font-semibold tracking-[0.2em] text-zinc-400 uppercase sm:text-xs">
+          Trusted by 16+ Global Tech, Automotive &amp; Smart Lifestyle Brands
+        </p>
+        <div class="marquee-mask mt-3.5 overflow-hidden">
+          <div class="marquee-track items-center font-bold tracking-widest text-zinc-300 gap-12 sm:gap-16 text-base sm:text-lg">
+            <span>HONOR</span>
+            <span>HUAWEI</span>
+            <span>GOOGLE</span>
+            <span>SAMSUNG</span>
+            <span>OPPO</span>
+            <span>TECNO</span>
+            <span>INFINIX</span>
+            <span>MSI</span>
+            <span>70MAI</span>
+            <span>SSCUS</span>
+            <span>TECHLIFE</span>
+            <span>COROS</span>
+            <span>NOTHING</span>
+            <span>CMF</span>
+            <span>DDPAI</span>
+            <span>GAC AION</span>
+            <!-- Duplicate set for seamless loop -->
+            <span>HONOR</span>
+            <span>HUAWEI</span>
+            <span>GOOGLE</span>
+            <span>SAMSUNG</span>
+            <span>OPPO</span>
+            <span>TECNO</span>
+            <span>INFINIX</span>
+            <span>MSI</span>
+            <span>70MAI</span>
+            <span>SSCUS</span>
+            <span>TECHLIFE</span>
+            <span>COROS</span>
+            <span>NOTHING</span>
+            <span>CMF</span>
+            <span>DDPAI</span>
+            <span>GAC AION</span>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- 5. Ecosystem -->
-    <section id="platforms" class="py-12 sm:py-28 px-3.5 sm:px-6 bg-surface/40 border-t border-white/[0.05]">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center max-w-2xl mx-auto mb-7 sm:mb-14">
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Ecosystem</span>
-                <h2 class="mt-2 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    Multi-Platform Presence.
-                </h2>
-            </div>
-
-            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-4">
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-[calc(33.333%-0.5rem)] lg:w-[calc(20%-0.8rem)] flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2.5 sm:mb-5">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-white">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>
-                        </div>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold text-zinc-200 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">Primary</span>
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 font-medium">TikTok</p>
-                        <p class="text-base sm:text-2xl font-extrabold text-white mt-0.5">300.2K</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-1 sm:mt-2">3.9M+ Likes</p>
-                        <p class="text-[10px] sm:text-xs text-white font-medium">+224.1%</p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-[calc(33.333%-0.5rem)] lg:w-[calc(20%-0.8rem)] flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2.5 sm:mb-5">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-white">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 013.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 00-2.215-.221z"/></svg>
-                        </div>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold text-zinc-200 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">Viral</span>
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 font-medium">Threads</p>
-                        <p class="text-base sm:text-2xl font-extrabold text-white mt-0.5">1.9K</p>
-                        <p class="text-[10px] sm:text-xs text-white font-medium mt-1 sm:mt-2">2.3M (30d)</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400">Organic</p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-[calc(33.333%-0.5rem)] lg:w-[calc(20%-0.8rem)] flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2.5 sm:mb-5">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-white">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                        </div>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold text-zinc-200 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">Reels</span>
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 font-medium">Instagram</p>
-                        <p class="text-base sm:text-2xl font-extrabold text-white mt-0.5">13.7K</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-1 sm:mt-2">72.4K (30d)</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400">67.2% 25-34</p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-[calc(48%-0.35rem)] lg:w-[calc(20%-0.8rem)] flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2.5 sm:mb-5">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-white">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                        </div>
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 font-medium">Facebook</p>
-                        <p class="text-base sm:text-2xl font-extrabold text-white mt-0.5">11K</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-1 sm:mt-2">Verified Creator</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400">Cross-posted Reels</p>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 w-[calc(48%-0.35rem)] lg:w-[calc(20%-0.8rem)] flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-2.5 sm:mb-5">
-                        <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/[0.08] border border-white/10 flex items-center justify-center text-white">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </div>
-                        <span class="hidden sm:inline-block text-[11px] font-semibold text-zinc-200 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">Long-form</span>
-                    </div>
-                    <div>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 font-medium">YouTube</p>
-                        <p class="text-base sm:text-2xl font-extrabold text-white mt-0.5">1.5K</p>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-1 sm:mt-2">17.9K (28d)</p>
-                        <p class="text-[10px] sm:text-xs text-white font-medium">+50% Subs</p>
-                    </div>
-                </div>
-            </div>
+      <!-- Performance Metrics -->
+      <section id="analytics" class="mx-auto max-w-6xl px-4 pt-12 pb-8 sm:px-6 sm:pt-14 sm:pb-10 scroll-mt-24">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-6 text-center">
+            <div class="text-3xl font-extrabold text-white sm:text-4xl">328,246+</div>
+            <div class="mt-1 text-xs font-medium text-zinc-400 sm:text-sm">Followers (5 Apps)</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-6 text-center">
+            <div class="text-3xl font-extrabold text-white sm:text-4xl">2.4M+</div>
+            <div class="mt-1 text-xs font-medium text-zinc-400 sm:text-sm">Recent Views</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-6 text-center">
+            <div class="text-3xl font-extrabold text-white sm:text-4xl">3.9M+</div>
+            <div class="mt-1 text-xs font-medium text-zinc-400 sm:text-sm">TikTok Likes</div>
+          </div>
         </div>
-    </section>
 
-    <!-- 6. Demographics -->
-    <section id="audience" class="py-12 sm:py-28 px-3.5 sm:px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center max-w-2xl mx-auto mb-7 sm:mb-14">
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Demographics</span>
-                <h2 class="mt-2 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    High-Purchasing-Power Audience.
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-6">
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-8">
-                    <h3 class="text-xs sm:text-lg font-bold text-white">Locations</h3>
-                    <p class="text-[10px] sm:text-xs text-zinc-400 mt-0.5 mb-2.5 sm:mb-6">MY <strong class="text-white">95.9%</strong></p>
-                    <div class="space-y-2 sm:space-y-4 text-[10px] sm:text-sm">
-                        <div>
-                            <div class="flex justify-between mb-1"><span class="text-zinc-300">KL</span><span class="text-white font-semibold">27.1%</span></div>
-                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-white rounded-full" style="width: 27.1%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1"><span class="text-zinc-300">Kajang</span><span class="text-white font-semibold">8.0%</span></div>
-                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-zinc-300 rounded-full" style="width: 16%"></div></div>
-                        </div>
-                        <div>
-                            <div class="flex justify-between mb-1"><span class="text-zinc-300">PJ</span><span class="text-white font-semibold">6.3%</span></div>
-                            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-zinc-400 rounded-full" style="width: 13%"></div></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-8 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xs sm:text-lg font-bold text-white">Age</h3>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-0.5 mb-2.5 sm:mb-6">Core buyers</p>
-                        <div class="p-2 sm:p-5 rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/10 mb-2.5 sm:mb-5">
-                            <p class="text-sm sm:text-3xl font-extrabold text-white">25–34</p>
-                            <p class="text-[9px] sm:text-xs text-zinc-400 mt-0.5">Decision-makers</p>
-                        </div>
-                        <div class="space-y-2 sm:space-y-4 text-[10px] sm:text-sm">
-                            <div>
-                                <div class="flex justify-between mb-1"><span class="text-zinc-300">IG</span><span class="text-white font-semibold">67.2%</span></div>
-                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-white rounded-full" style="width: 67.2%"></div></div>
-                            </div>
-                            <div>
-                                <div class="flex justify-between mb-1"><span class="text-zinc-300">TT</span><span class="text-white font-semibold">40.1%</span></div>
-                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div class="h-full bg-zinc-400 rounded-full" style="width: 40.1%"></div></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-8 flex flex-col justify-between">
-                    <div>
-                        <h3 class="text-xs sm:text-lg font-bold text-white">Gender</h3>
-                        <p class="text-[10px] sm:text-xs text-zinc-400 mt-0.5 mb-2.5 sm:mb-6">Viewer split</p>
-                        <div class="space-y-2 sm:space-y-5 mt-1 sm:mt-8">
-                            <div class="p-2 sm:p-5 rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10">
-                                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
-                                    <span class="text-[9px] sm:text-sm font-medium text-zinc-300">Male</span>
-                                    <span class="text-xs sm:text-2xl font-extrabold text-white">56–74%</span>
-                                </div>
-                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-1.5 sm:mt-3"><div class="h-full bg-white rounded-full" style="width: 68%"></div></div>
-                            </div>
-                            <div class="p-2 sm:p-5 rounded-xl sm:rounded-2xl bg-white/[0.03] border border-white/10">
-                                <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
-                                    <span class="text-[9px] sm:text-sm font-medium text-zinc-300">Female</span>
-                                    <span class="text-xs sm:text-2xl font-extrabold text-zinc-300">26–44%</span>
-                                </div>
-                                <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden mt-1.5 sm:mt-3"><div class="h-full bg-zinc-400 rounded-full" style="width: 35%"></div></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <!-- Growth Pill Strip -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs font-medium">
+          <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-emerald-300">+224.1% TT Viewers</span>
+          <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-emerald-300">+5.6% TT Shares</span>
+          <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3.5 py-1 text-emerald-300">+50% YT Subs</span>
+          <span class="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-zinc-200">914 Hrs YT Watch</span>
         </div>
-    </section>
+      </section>
 
-    <!-- 7. Featured Collaborations -->
-    <section id="portfolio" class="py-12 sm:py-32 px-4 sm:px-6 bg-surface/40 border-t border-white/[0.05]">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center sm:text-left mb-6 sm:mb-12">
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Campaign Showcase</span>
-                <h2 class="mt-1.5 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    Featured Collaborations.
-                </h2>
-                <p class="mt-1.5 text-xs sm:text-sm text-zinc-400">
-                    Tap kad untuk buka senarai penuh video mengikut jenama.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-6">
-                <button type="button" data-campaign="tech-gadget" class="reveal glass-card rounded-2xl sm:rounded-3xl overflow-hidden group text-left w-full focus:outline-none focus:ring-2 focus:ring-white/40">
-                    <div class="relative bg-gradient-to-br from-[#18181B] via-[#121214] to-[#09090B] p-5 sm:p-8 flex flex-col justify-between h-full">
-                        <div class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
-                            <span class="px-3 py-1 rounded-full bg-white text-black text-[11px] font-bold">Tech &amp; Gadget</span>
-                            <span class="px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-zinc-200 group-hover:bg-white group-hover:text-black transition-colors">10 Jenama &bull; 21 Video &#8599;</span>
-                        </div>
-                        <div>
-                            <h3 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">Tech &amp; Gadget</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                                Honor &bull; Huawei &bull; Google &bull; Samsung &bull; Oppo &bull; Tecno &bull; Infinix &bull; TechLife &bull; MSI &bull; Coros
-                            </p>
-                        </div>
-                    </div>
-                </button>
-
-                <button type="button" data-campaign="auto-ev" class="reveal glass-card rounded-2xl sm:rounded-3xl overflow-hidden group text-left w-full focus:outline-none focus:ring-2 focus:ring-white/40">
-                    <div class="relative bg-gradient-to-br from-[#18181B] via-[#121214] to-[#09090B] p-5 sm:p-8 flex flex-col justify-between h-full">
-                        <div class="flex items-center justify-between gap-2 mb-4 sm:mb-6">
-                            <span class="px-3 py-1 rounded-full bg-white text-black text-[11px] font-bold">Automotive &amp; EV</span>
-                            <span class="px-3 py-1 rounded-full bg-white/[0.08] border border-white/15 text-[11px] font-semibold text-zinc-200 group-hover:bg-white group-hover:text-black transition-colors">4 Jenama &bull; 9 Video &#8599;</span>
-                        </div>
-                        <div>
-                            <h3 class="text-xl sm:text-3xl font-extrabold tracking-tight text-white">Automotive &amp; EV</h3>
-                            <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                                GAC AION &bull; 70mai &bull; DDPAI &bull; SSCUS
-                            </p>
-                        </div>
-                    </div>
-                </button>
-            </div>
+      <!-- Ecosystem (5 Platforms) -->
+      <section id="platforms" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 scroll-mt-24">
+        <div class="mb-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#EE4D2D]">Ecosystem</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">5 Core Platforms</h2>
         </div>
-    </section>
 
-    <!-- 8. Collaboration Packages (All White Buttons, No Recommended Badge) -->
-    <section id="packages" class="py-10 sm:py-28 px-4 sm:px-6 relative">
-        <div class="max-w-6xl mx-auto">
-            <div class="reveal text-center max-w-2xl mx-auto mb-5 sm:mb-12">
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Work With Us</span>
-                <h2 class="mt-1.5 sm:mt-3 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    Collaboration Packages.
-                </h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-6">
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-stretch justify-between gap-3 sm:gap-5">
-                    <div>
-                        <h3 class="text-base sm:text-xl font-bold text-white">Short-Form Video</h3>
-                        <p class="text-[11px] sm:text-xs font-medium text-zinc-400 mt-0.5">TikTok &bull; Instagram Reels &bull; Facebook Reels &bull; Shorts</p>
-                    </div>
-                    <a data-wa-link href="#contact" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto md:w-full py-2.5 px-5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm text-center transition-all shadow-lg shrink-0">
-                        Enquire via WhatsApp
-                    </a>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-stretch justify-between gap-3 sm:gap-5">
-                    <div>
-                        <h3 class="text-base sm:text-xl font-bold text-white">YouTube Deep Review</h3>
-                        <p class="text-[11px] sm:text-xs font-medium text-zinc-400 mt-0.5">Long-Form &bull; Detailed Breakdown</p>
-                    </div>
-                    <a data-wa-link href="#contact" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto md:w-full py-2.5 px-5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm text-center transition-all shadow-lg shrink-0">
-                        Book Deep Review
-                    </a>
-                </div>
-
-                <div class="reveal glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-stretch justify-between gap-3 sm:gap-5">
-                    <div>
-                        <h3 class="text-base sm:text-xl font-bold text-white">Event Coverage</h3>
-                        <p class="text-[11px] sm:text-xs font-medium text-zinc-400 mt-0.5">Launches &bull; Roadshows &bull; Expos</p>
-                    </div>
-                    <a data-wa-link href="#contact" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto md:w-full py-2.5 px-5 rounded-full bg-white text-black hover:bg-zinc-200 font-semibold text-xs sm:text-sm text-center transition-all shadow-lg shrink-0">
-                        Request Rate Card
-                    </a>
-                </div>
-            </div>
+        <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-medium text-zinc-400">TikTok</div>
+            <div class="mt-1 text-2xl font-extrabold text-white">300.2K</div>
+            <div class="mt-0.5 text-xs text-zinc-400">Followers</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-medium text-zinc-400">Threads</div>
+            <div class="mt-1 text-2xl font-extrabold text-white">1.9K</div>
+            <div class="mt-0.5 text-xs text-zinc-400">2.3M views (30d)</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-medium text-zinc-400">Instagram</div>
+            <div class="mt-1 text-2xl font-extrabold text-white">13.7K</div>
+            <div class="mt-0.5 text-xs text-zinc-400">72.4K views (30d)</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-medium text-zinc-400">Facebook</div>
+            <div class="mt-1 text-2xl font-extrabold text-white">11K</div>
+            <div class="mt-0.5 text-xs text-zinc-400">Followers</div>
+          </div>
+          <div class="col-span-2 rounded-2xl border border-white/10 bg-[#141418] p-5 sm:col-span-1">
+            <div class="text-xs font-medium text-zinc-400">YouTube</div>
+            <div class="mt-1 text-2xl font-extrabold text-white">1.5K</div>
+            <div class="mt-0.5 text-xs text-zinc-400">17.9K views (28d)</div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- 9. Contact / Booking CTA -->
-    <section id="contact" class="py-12 sm:py-28 px-4 sm:px-6 relative overflow-hidden">
-        <div class="max-w-4xl mx-auto relative z-10">
-            <div class="reveal glass-card rounded-3xl sm:rounded-[2.5rem] p-6 sm:p-14 text-center relative overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-white/[0.06] blur-[90px] pointer-events-none"></div>
-
-                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">Let's Collaborate</span>
-                <h2 class="mt-2 sm:mt-4 text-2xl sm:text-5xl font-extrabold tracking-tight text-gradient">
-                    Ready to launch your next campaign?
-                </h2>
-
-                <div class="mt-6 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-                    <a data-wa-link href="https://wa.me/601155556521" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-full bg-white text-black font-semibold text-sm sm:text-base hover:bg-zinc-200 transition-all shadow-xl flex items-center justify-center gap-2.5">
-                        +60 11-5555 6521
-                    </a>
-
-                    <a href="mailto:suibmedia@gmail.com" class="w-full sm:w-auto px-7 py-3.5 sm:py-4 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/[0.08] text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2.5">
-                        suibmedia@gmail.com
-                    </a>
-                </div>
-            </div>
+      <!-- Demographics (Compact 1 Row, 3 Boxes) -->
+      <section id="audience" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 scroll-mt-24">
+        <div class="mb-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#EE4D2D]">Audience</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Demographics</h2>
         </div>
-    </section>
+
+        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-semibold text-zinc-300">Locations</div>
+            <div class="mt-1 text-xl font-extrabold text-white">MY 95.9%</div>
+            <div class="mt-1 text-xs text-zinc-400">KL 27.1% • Kajang 8.0% • PJ 6.3%</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-semibold text-zinc-300">Age</div>
+            <div class="mt-1 text-xl font-extrabold text-white">25–34</div>
+            <div class="mt-1 text-xs text-zinc-400">IG 67.2% • TT 40.1%</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div class="text-xs font-semibold text-zinc-300">Gender</div>
+            <div class="mt-1 text-xl font-extrabold text-white">Male 56–74%</div>
+            <div class="mt-1 text-xs text-zinc-400">Female 26–44%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Collaborations (2 Big Stacked Cards, No Hidden Swipe) -->
+      <section id="campaigns" class="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10 scroll-mt-24">
+        <div class="mb-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#EE4D2D]">Campaigns</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Featured Collaborations</h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-bold text-white">Tech &amp; Gadget</h3>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-zinc-200">10 Jenama • 21 Video</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-300 sm:text-sm">
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Honor (8)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Huawei (2)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Google (2)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Samsung (1)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Oppo (1)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Tecno (2)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Infinix (1)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">TechLife (2)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">MSI (1)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">Coros (1)</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-[#141418] p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xl font-bold text-white">Automotive &amp; EV</h3>
+              <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-zinc-200">4 Jenama • 9 Video</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs text-zinc-300 sm:text-sm">
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">GAC AION (3)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">70mai (2)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">DDPAI (3 — Z60 4G, Z60 Launching, Z90 Master Launching)</span>
+              <span class="rounded-lg bg-black/35 px-3 py-1.5">SSCUS (1)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collaboration Packages (Compact, Solid White Buttons) -->
+      <section id="packages" class="mx-auto max-w-6xl px-4 pt-8 pb-14 sm:px-6 sm:pt-10 scroll-mt-24">
+        <div class="mb-5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#EE4D2D]">Packages</p>
+          <h2 class="mt-1 text-2xl font-bold text-white sm:text-3xl">Collaboration Packages</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div>
+              <h3 class="text-lg font-bold text-white">Short-Form Video</h3>
+              <p class="mt-1 text-xs text-zinc-400">TikTok • Instagram Reels • Facebook Reels • Shorts</p>
+            </div>
+            <a href="https://wa.me/601155556521" target="_blank" rel="noopener" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-black hover:bg-zinc-200 transition">
+              Book Short-Form Video
+            </a>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div>
+              <h3 class="text-lg font-bold text-white">YouTube Deep Review</h3>
+              <p class="mt-1 text-xs text-zinc-400">Long-Form • Detailed Breakdown</p>
+            </div>
+            <a href="https://wa.me/601155556521" target="_blank" rel="noopener" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-black hover:bg-zinc-200 transition">
+              Book YouTube Review
+            </a>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141418] p-5">
+            <div>
+              <h3 class="text-lg font-bold text-white">Event Coverage</h3>
+              <p class="mt-1 text-xs text-zinc-400">Launches • Roadshows • Expos</p>
+            </div>
+            <a href="https://wa.me/601155556521" target="_blank" rel="noopener" class="mt-5 inline-flex w-full items-center justify-center rounded-full bg-white px-4 py-2.5 text-xs font-semibold text-black hover:bg-zinc-200 transition">
+              Book Event Coverage
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="border-t border-white/[0.06] py-8 px-4 sm:px-6 text-center">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-zinc-500">
-            <div class="flex items-center gap-3">
-                <div class="bg-white/10 border border-white/15 rounded-full flex items-center justify-center h-8 w-8 overflow-hidden">
-                    <img src="logo.png?v=2" alt="Suib Media Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                    <span class="hidden items-center justify-center w-full h-full text-white font-bold text-[10px] tracking-tighter">SM</span>
-                </div>
-                <p>&copy; 2026 Suib Media &bull; Suib Farouk</p>
-            </div>
-            <div class="flex items-center gap-6">
-                <a href="news.html" class="hover:text-white transition">Berita Tech</a>
-                <a href="https://www.suibmedia.com/" class="hover:text-white transition">suibmedia.com</a>
-                <a href="mailto:suibmedia@gmail.com" class="hover:text-white transition">suibmedia@gmail.com</a>
-            </div>
-        </div>
+    <footer class="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
+      <div class="mx-auto max-w-6xl px-4">
+        © 2026 Suib Media • <a href="mailto:suibmedia@gmail.com" class="hover:text-zinc-300">suibmedia@gmail.com</a> •
+        <a href="https://wa.me/601155556521" target="_blank" rel="noopener" class="hover:text-zinc-300">+60 11-5555 6521</a>
+      </div>
     </footer>
+  </div>
 
-    <!-- Full-Screen Campaign Modal -->
-    <div id="campaign-modal" class="modal-backdrop fixed inset-0 z-[100] bg-black/80 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-panel relative w-full max-w-4xl bg-[#0C0C0E]/95 border border-white/15 rounded-[2rem] shadow-2xl overflow-hidden my-auto max-h-[90vh] flex flex-col">
-            <div class="flex items-start justify-between gap-4 p-6 sm:p-8 border-b border-white/[0.08]">
-                <div>
-                    <div id="modal-tags" class="flex flex-wrap items-center gap-2 mb-3"></div>
-                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white"></h3>
-                    <p id="modal-desc" class="mt-2 text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed"></p>
-                </div>
-                <button id="modal-close-btn" type="button" aria-label="Close Campaign Modal" class="shrink-0 w-10 h-10 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/10 text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <div id="modal-content" class="p-6 sm:p-8 overflow-y-auto space-y-8"></div>
-
-            <div class="px-6 sm:px-8 py-4 border-t border-white/[0.08] bg-black/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-400">
-                <span>All links open directly in TikTok in a new tab.</span>
-                <button id="modal-close-footer" type="button" class="px-5 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition-colors">
-                    Close Showcase
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const waPhone = '601155556521';
-        const waMessage = encodeURIComponent('Hi Suib Media, I would like to discuss a brand collaboration campaign.');
-        const waHref = 'https://wa.me/' + waPhone + '?text=' + waMessage;
-        document.querySelectorAll('[data-wa-link]').forEach(el => el.setAttribute('href', waHref));
-
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-            mobileMenu.classList.toggle('flex');
-        });
-        document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-                mobileMenu.classList.remove('flex');
-            });
-        });
-
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-        const counterObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const el = entry.target;
-                    const target = parseFloat(el.getAttribute('data-target'));
-                    const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-                    const useComma = el.getAttribute('data-comma') === 'true';
-                    const duration = 1500;
-                    const startTime = performance.now();
-
-                    function formatNumber(val) {
-                        const fixed = val.toFixed(decimals);
-                        if (!useComma) return fixed;
-                        return parseInt(fixed, 10).toLocaleString('en-US');
-                    }
-
-                    function updateCounter(now) {
-                        const progress = Math.min((now - startTime) / duration, 1);
-                        const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-                        el.textContent = formatNumber(target * eased);
-                        if (progress < 1) requestAnimationFrame(updateCounter);
-                        else el.textContent = formatNumber(target);
-                    }
-
-                    requestAnimationFrame(updateCounter);
-                    observer.unobserve(el);
-                }
-            });
-        }, { threshold: 0.35 });
-        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
-
-        const campaignsData = {
-            'tech-gadget': {
-                title: 'Tech & Gadget Campaigns',
-                description: 'All smartphone, laptop, tablet, and wearable reviews & launch coverages across 10 global tech brands.',
-                tags: ['Tech & Gadget', '10 Jenama', '21 Videos'],
-                groups: [
-                    {
-                        brand: 'HONOR (8 Videos)',
-                        videos: [
-                            { title: 'Honor 600 Lite Unboxing', url: 'https://vt.tiktok.com/YSJrFbFUmf/' },
-                            { title: 'Honor 600 Pro Unboxing', url: 'https://vt.tiktok.com/YSJrNt2uoD/' },
-                            { title: 'Honor 600 Pro Review', url: 'https://vt.tiktok.com/YSJr5tMoEY/' },
-                            { title: 'Honor Magic 8 Pro Review', url: 'https://vt.tiktok.com/YSJr5xtGUy/' },
-                            { title: 'Honor Watch Fit', url: 'https://vt.tiktok.com/YSJrYdBCwE/' },
-                            { title: 'Honor Magic 9 Pro Max', url: 'https://vt.tiktok.com/YSJrYdBV9C/' },
-                            { title: 'Honor Pad V9', url: 'https://vt.tiktok.com/YSJrYdBCt3/' },
-                            { title: 'Honor Choice Watch 2 Pro', url: 'https://vt.tiktok.com/YSJrYLdwjE/' }
-                        ]
-                    },
-                    {
-                        brand: 'HUAWEI (2 Videos)',
-                        videos: [
-                            { title: 'Huawei Matepad 11.5 Unboxing', url: 'https://vt.tiktok.com/YSJr5xtpFG/' },
-                            { title: 'Huawei Watch GT 6 Pro', url: 'https://vt.tiktok.com/YSJrF3CCnV/' }
-                        ]
-                    },
-                    {
-                        brand: 'Google (2 Videos)',
-                        videos: [
-                            { title: 'Google Pixel Watch 3', url: 'https://vt.tiktok.com/YSJr545fd2/' },
-                            { title: 'Google Pixel 10a Unboxing', url: 'https://vt.tiktok.com/YSJrNt4GFa/' }
-                        ]
-                    },
-                    {
-                        brand: 'Samsung (1 Video)',
-                        videos: [
-                            { title: 'Samsung Z Fold8', url: 'https://vt.tiktok.com/YSJrFo4TNH/' }
-                        ]
-                    },
-                    {
-                        brand: 'OPPO (1 Video)',
-                        videos: [
-                            { title: 'Oppo A6 Pro 5G', url: 'https://vt.tiktok.com/YSJrFo4T2k/' }
-                        ]
-                    },
-                    {
-                        brand: 'TECNO (2 Videos)',
-                        videos: [
-                            { title: 'Tecno Pova Slim 5G Unboxing', url: 'https://vt.tiktok.com/YSJrFBdGYo/' },
-                            { title: 'Tecno Camon 50 Ultra 5G Unboxing', url: 'https://vt.tiktok.com/YSJrYYhD5p/' }
-                        ]
-                    },
-                    {
-                        brand: 'Infinix (1 Video)',
-                        videos: [
-                            { title: 'Infinix SMART 20E Review', url: 'https://vt.tiktok.com/YSJrFPvhCP/' }
-                        ]
-                    },
-                    {
-                        brand: 'TechLife (2 Videos)',
-                        videos: [
-                            { title: 'TechLife Pad Neo', url: 'https://vt.tiktok.com/YSJr5mjV6c/' },
-                            { title: 'TechLife Pad Plus 2 LTE', url: 'https://vt.tiktok.com/YSJrYN3gK5/' }
-                        ]
-                    },
-                    {
-                        brand: 'MSI (1 Video)',
-                        videos: [
-                            { title: 'MSI SWORD 16', url: 'https://vt.tiktok.com/YSJr5tMofG/' }
-                        ]
-                    },
-                    {
-                        brand: 'Coros (1 Video)',
-                        videos: [
-                            { title: 'Coros Pace 4 Unboxing', url: 'https://vt.tiktok.com/YSJr5scUEt/' }
-                        ]
-                    }
-                ]
-            },
-            'auto-ev': {
-                title: 'Automotive & EV Campaigns',
-                description: 'Real-world electric vehicle road tests, dashcam reviews, and automotive comfort upgrades.',
-                tags: ['Automotive & EV', '4 Jenama', '9 Videos'],
-                groups: [
-                    {
-                        brand: 'GAC AION (3 Videos)',
-                        videos: [
-                            { title: 'EV Masuk Kampung', url: 'https://vt.tiktok.com/YSJrFH3x4q/' },
-                            { title: 'Petrol Tak Bertambah', url: 'https://vt.tiktok.com/YSJr5xS9Yx/' },
-                            { title: 'Range KM', url: 'https://vt.tiktok.com/YSJrFMyJtq/' }
-                        ]
-                    },
-                    {
-                        brand: '70mai (2 Videos)',
-                        videos: [
-                            { title: '70mai A510 4G', url: 'https://vt.tiktok.com/YSJr5uN1tr/' },
-                            { title: '70mai A200', url: 'https://vt.tiktok.com/YSJrF3FfRy/' }
-                        ]
-                    },
-                    {
-                        brand: 'DDPAI (3 Videos)',
-                        videos: [
-                            { title: 'DDPAI Z60 4G', url: 'https://vt.tiktok.com/YSJr5xtGyR/' },
-                            { title: 'DDPAI Z60 Launching', url: 'https://vt.tiktok.com/YSJraasQuF/' },
-                            { title: 'DDPAI Z90 Master Launching', url: 'https://vt.tiktok.com/YSJra2gkre/' }
-                        ]
-                    },
-                    {
-                        brand: 'SSCUS (1 Video)',
-                        videos: [
-                            { title: 'SSCUS Sport Headrest', url: 'https://vt.tiktok.com/YSJrFnLRAb/' }
-                        ]
-                    }
-                ]
-            }
-        };
-
-        const modal = document.getElementById('campaign-modal');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDesc = document.getElementById('modal-desc');
-        const modalTags = document.getElementById('modal-tags');
-        const modalContent = document.getElementById('modal-content');
-        const modalCloseBtn = document.getElementById('modal-close-btn');
-        const modalCloseFooter = document.getElementById('modal-close-footer');
-
-        function openCampaignModal(key) {
-            const data = campaignsData[key];
-            if (!data) return;
-
-            modalTitle.textContent = data.title;
-            modalDesc.textContent = data.description;
-
-            modalTags.innerHTML = data.tags.map((tag, idx) => {
-                const cls = idx === 0
-                    ? 'bg-white text-black border-white'
-                    : 'bg-white/[0.06] border-white/10 text-zinc-300';
-                return `<span class="px-3 py-1 rounded-full border text-[11px] font-semibold ${cls}">${tag}</span>`;
-            }).join('');
-
-            modalContent.innerHTML = data.groups.map(group => {
-                const cardsHtml = group.videos.map((video) => `
-                    <a href="${video.url}" target="_blank" rel="noopener noreferrer"
-                       class="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/30 transition-all">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 shrink-0 rounded-xl bg-white/10 border border-white/15 text-white flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
-                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-sm font-bold text-white truncate">${video.title}</p>
-                                <p class="text-[11px] text-zinc-400 truncate">TikTok &bull; Opens in new tab</p>
-                            </div>
-                        </div>
-                        <span class="text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all text-sm font-bold shrink-0">&#8599;</span>
-                    </a>
-                `).join('');
-
-                return `
-                    <div>
-                        <div class="flex items-center gap-3 mb-4">
-                            <h4 class="text-base sm:text-lg font-bold text-white">${group.brand}</h4>
-                            <div class="h-px flex-1 bg-white/[0.08]"></div>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                            ${cardsHtml}
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeCampaignModal() {
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-        }
-
-        document.querySelectorAll('[data-campaign]').forEach(card => {
-            card.addEventListener('click', () => openCampaignModal(card.getAttribute('data-campaign')));
-        });
-        modalCloseBtn.addEventListener('click', closeCampaignModal);
-        modalCloseFooter.addEventListener('click', closeCampaignModal);
-        modal.addEventListener('click', (e) => { if (e.target === modal) closeCampaignModal(); });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeCampaignModal(); });
-    </script>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+  </script>
 </body>
 </html>
