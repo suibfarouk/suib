@@ -936,49 +936,7 @@
       });
     })();
   </script>
-  <script id="sm-article-linker">
-    (function () {
-      const SLUGS = {
-        1: 'berita/semikonduktor-pulau-pinang-cip-ai-2026.html',
-        2: 'berita/serangan-siber-maybank2u-sg-2026.html',
-        3: 'berita/serangan-siber-sistem-tiket-matta.html',
-        4: 'berita/malaysia-airlines-larang-power-bank-100wh-2027.html',
-        5: 'berita/meta-denda-25-juta-itali-data-pilihan-raya.html',
-        6: 'berita/had-rm10000-transaksi-digital-bank-malaysia.html',
-        7: 'berita/akta-jenayah-siber-2026-deepfake-ai.html',
-        8: 'berita/megaspeed-singapura-pelayan-cip-nvidia.html',
-        9: 'berita/caj-mdr-tng-ewallet-2027-samenta.html',
-        10: 'berita/akta-eksport-cip-ai-as-ecma-2027.html',
-        11: 'berita/china-draf-undang-undang-ai-81-perkara.html',
-        12: 'berita/google-gemini-sekatan-kriptografi.html',
-        13: 'berita/serangan-siber-vodafone-uk-2026.html',
-        14: 'berita/cloudflare-lonjakan-serangan-ejen-ai.html',
-        15: 'berita/lytron-le-70-pro-malaysia-rm4888.html',
-        16: 'berita/pusat-data-malaysia-pue-tenaga-boleh-baharu.html',
-        17: 'berita/byd-sealion-8-ev-malaysia-harga-spesifikasi.html',
-        18: 'berita/att-bayar-as59-juta-kebocoran-data.html',
-        19: 'berita/kebocoran-data-doordash-273-juta-pengguna.html',
-        20: 'berita/u-mobile-ultra5g-tamatkan-dnb.html'
-      };
-      const cards = Array.from(document.querySelectorAll('#newsGrid article.card'));
-      cards.forEach((card, idx) => {
-        const href = SLUGS[idx + 1];
-        if (!href) return;
-        const hLink = card.querySelector('h2 a');
-        if (hLink) {
-          hLink.href = href;
-          hLink.removeAttribute('target');
-          hLink.removeAttribute('rel');
-        }
-        const poster = card.querySelector('.sm-poster-16x9');
-        if (poster) {
-          poster.style.cursor = 'pointer';
-          poster.addEventListener('click', () => { window.location.href = href; });
-        }
-      });
-    })();
-  </script>
-  <script id="sm-fullcard-clicker">
+<script id="sm-fullcard-clicker">
     (function () {
       const grid = document.getElementById('newsGrid');
       if (!grid) return;
