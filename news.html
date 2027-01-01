@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ms">
 <head>
   <meta charset="utf-8" />
@@ -6,100 +6,628 @@
   <title>Suib Media — Berita Tech &amp; Analisis Malaysia</title>
   <style>
     :root {
-      --bg: #0a0a0c;
-      --surface: #121317;
-      --surface-2: #181a20;
-      --border: rgba(255, 255, 255, 0.1);
-      --text: #f5f6f8;
-      --muted: #a1a6b3;
+      --bg: #0b0c10;
+      --surface: #13151b;
+      --surface-2: #1a1d26;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f4f6;
+      --muted: #a1a7b5;
       --accent: #ff5a1f;
-      --accent-hover: #ff6e3a;
-      --chip-bg: rgba(255, 255, 255, 0.06);
+      --accent-soft: rgba(255, 90, 31, 0.14);
+      --accent-hover: #ff7340;
+      --radius: 18px;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(10, 10, 12, 0.85);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 12, 16, 0.88);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      display: grid; place-items: center; font-weight: 700; font-size: 13px;
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start; gap: 0.65rem;
+      height: 68px;
+      gap: 16px;
     }
-    .brand-title { font-weight: 700; font-size: 14px; letter-spacing: 0.04em; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #ff5a1f, #d93f0b);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-name { font-weight: 800; font-size: 14px; letter-spacing: 0.05em; }
     .brand-sub { font-size: 12px; color: var(--muted); }
+
     .nav-actions { display: flex; align-items: center; gap: 10px; }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.18s ease, transform 0.15s ease;
     }
-    .btn-primary { background: var(--accent); border-color: transparent; color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .hero { padding: 52px 0 28px; text-align: center; }
+
+    .btn:hover { background: var(--surface-2); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .hero {
+      padding: 48px 0 26px;
+      text-align: center;
+    }
+
     .pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
-      border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    h1 { margin: 18px 0 12px; font-size: clamp(32px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; }
-    .subtitle { max-width: 660px; margin: 0 auto; color: var(--muted); font-size: 16px; }
-    .promo-banner {
-      margin: 28px auto 20px; padding: 18px 22px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(255, 90, 31, 0.14), rgba(18, 19, 23, 0.92));
-      border: 1px solid rgba(255, 90, 31, 0.35);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
     }
+
+    h1 {
+      margin: 16px 0 10px;
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .promo {
+      margin: 26px auto 22px;
+      padding: 18px 22px;
+      border-radius: var(--radius);
+      background: linear-gradient(125deg, var(--accent-soft), rgba(19, 21, 27, 0.96));
+      border: 1px solid rgba(255, 90, 31, 0.34);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-start; gap: 0.65rem;
+      gap: 14px;
+    }
+
     .promo-title { font-weight: 700; font-size: 15px; }
     .promo-sub { font-size: 13px; color: var(--muted); }
-    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 18px 0 28px; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 26px;
+    }
+
     .chip {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--chip-bg); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
     }
-    .chip.active { background: #fff; color: #0a0a0c; border-color: #fff; }
+
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+
+    .chip.active {
+      background: #fff;
+      color: #0b0c10;
+      border-color: #fff;
+    }
+
     .status-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 18px; font-size: 13px; color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-start; gap: 0.65rem;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--muted);
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; padding-bottom: 64px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+      padding-bottom: 64px;
+    }
+
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-    .tag {
-      padding: 3px 10px; border-radius: 999px; background: var(--surface-2);
-      border: 1px solid var(--border); color: var(--text); font-weight: 600;
+
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.2);
     }
-    .card h2 { margin: 0; font-size: 18px; line-height: 1.3; }
-    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    .thumb {
+      position: relative;
+      height: 152px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; gap: 0.65rem;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .thumb::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+
+    .thumb-ai { background: linear-gradient(135deg, #162238, #0f172a 60%, #1d1233); }
+    .thumb-ev { background: linear-gradient(135deg, #0d2b24, #0f1f24 60%, #132a1d); }
+    .thumb-phone { background: linear-gradient(135deg, #2b182e, #1a1625 60%, #1e2438); }
+    .thumb-gadget { background: linear-gradient(135deg, #311d12, #1b1716 60%, #261b12); }
+
+    .thumb-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: flex-start; gap: 0.65rem;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .thumb-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 12, 16, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .thumb-region {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 600;
+    }
+
+    .thumb-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-start; gap: 0.65rem;
+      gap: 10px;
+    }
+
+    .thumb-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .thumb-icon {
+      width: 44px;
+      height: 44px;
+      opacity: 0.88;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: flex-start; gap: 0.65rem;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .card h2 a:hover { color: var(--accent-hover); }
+
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: #c7ccd6;
+      flex: 1;
+    }
+
     .card-footer {
-      display: flex; flex-direction: column; gap: 8px;
-      padding-top: 10px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--muted);
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
     }
-    .editor-line { font-weight: 600; color: var(--text); }
-    .sources-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .source-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+    .editor {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .sources {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .source-link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     .source-link:hover { color: var(--accent-hover); }
-    .empty-state {
-      grid-column: 1 / -1; text-align: center; padding: 48px 24px;
-      border-radius: 18px; background: var(--surface); border: 1px dashed var(--border); color: var(--muted);
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+      /* Fasa 1: Poster 16:9 HTML/CSS Automatik (Gaya Izami Gadget + Tema Gelap Amanz) */
+    .sm-poster-16x9 {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 0.875rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; gap: 0.65rem;
+      padding: 0.9rem 1rem;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .sm-poster-16x9::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 88% 22%, rgba(255, 255, 255, 0.12), transparent 52%);
+      pointer-events: none;
+    }
+    .sm-poster-ai       { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 58%, #312e81 100%); }
+    .sm-poster-ev       { background: linear-gradient(135deg, #064e3b 0%, #0b1915 62%, #0f766e 100%); }
+    .sm-poster-phone    { background: linear-gradient(135deg, #7f1d1d 0%, #1c0a0d 62%, #991b1b 100%); }
+    .sm-poster-gadget   { background: linear-gradient(135deg, #0c4a6e 0%, #09131d 62%, #1d4ed8 100%); }
+    .sm-poster-alert    { background: linear-gradient(135deg, #7f1d1d 0%, #2a0a0a 60%, #b91c1c 100%); }
+
+    .sm-poster-pill {
+      display: inline-block;
+      background: #facc15;
+      color: #0b0b0d;
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.55rem;
+      border-radius: 9999px;
+      width: fit-content;
+      position: relative;
+      z-index: 2;
+    }
+    .sm-poster-headline {
+      color: #ffffff;
+      font-weight: 900;
+      font-size: clamp(0.88rem, 2.2vw, 1.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+    .sm-poster-brand {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      position: relative;
+      z-index: 2;
+    }
+    .sm-poster-badge-right {
+      position: absolute;
+      right: 0.8rem;
+      bottom: 0.75rem;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0b0b0d;
+      font-weight: 900;
+      font-size: 0.7rem;
+      padding: 0.28rem 0.58rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      max-width: 34%;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .sm-poster-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    /* Susunan responsif Amanz: 1 featured atas, selebihnya compact mendatar di desktop/tablet */
+        article.sm-news-compact {
+      display: flex;
+      flex-direction: column;
+    }
+      /* Slot Banner Iklan (Mobile Sticky Bottom & Desktop Left/Right Rail) */
+    .sm-ad-rail {
+      display: none;
+    }
+    @media (min-width: 1440px) {
+      .sm-ad-rail {
+        display: flex;
+        position: fixed;
+        top: 96px;
+        width: 140px;
+        min-height: 460px;
+        padding: 16px 12px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #171a24 0%, #0f1117 100%);
+        border: 1px solid rgba(255, 90, 31, 0.35);
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        z-index: 25;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      }
+      .sm-ad-rail-left { left: 18px; }
+      .sm-ad-rail-right { right: 18px; }
+      .sm-ad-tag {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #ff7340;
+        text-transform: uppercase;
+      }
+      .sm-ad-title {
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.3;
+        color: #fff;
+        margin: 8px 0;
+      }
+      .sm-ad-desc {
+        font-size: 12px;
+        color: #a1a7b5;
+        line-height: 1.4;
+      }
+      .sm-ad-cta {
+        display: inline-block;
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 999px;
+        background: #ff5a1f;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .sm-ad-cta:hover { background: #ff7340; }
+    }
+
+    .sm-ad-sticky-mobile {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(19, 21, 27, 0.96);
+      border: 1px solid rgba(255, 90, 31, 0.45);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+    @media (min-width: 1024px) {
+      .sm-ad-sticky-mobile { display: none; }
+    }
+    .sm-ad-sticky-text {
+      font-size: 12px;
+      line-height: 1.25;
+      color: #f3f4f6;
+      font-weight: 600;
+    }
+    .sm-ad-sticky-btn {
+      flex-shrink: 0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #ff5a1f;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .sm-ad-sticky-close {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #a1a7b5;
+      font-size: 13px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+  </style>
+  <link rel="alternate" type="application/rss+xml" title="Suib Media RSS Feed" href="/rss.xml" />
+  <style id="sm-ui-polish-v2">
+    /* Baiki header mobile supaya teks & butang kekal 1 baris kemas */
+    header a, .nav a, .btn-media-kit, a[href*="media"] {
+      white-space: nowrap;
+    }
+    @media (max-width: 640px) {
+      .brand-sub, .logo-sub, header .sub, header small {
+        font-size: 10px !important;
+        white-space: nowrap;
+      }
+      /* Banner sticky mobile elak bertindih bar alamat Safari iOS */
+      .sm-ad-sticky-mobile {
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 8px 12px !important;
+      }
+      .sm-ad-sticky-text {
+        font-size: 11px !important;
+      }
+    }
+
+    /* Baiki ruang bernafas rail ads pada Desktop 1920x1080 @ 125% (1536px efektif) */
+    @media (min-width: 1440px) and (max-width: 1599px) {
+      .sm-ad-rail {
+        width: 120px !important;
+        min-height: 410px !important;
+        padding: 12px 9px !important;
+      }
+      .sm-ad-rail-left { left: 10px !important; }
+      .sm-ad-rail-right { right: 10px !important; }
+      .sm-ad-title { font-size: 12.5px !important; }
+      .sm-ad-desc { font-size: 11px !important; }
+      .sm-ad-qr img { width: 92px !important; height: 92px !important; }
+    }
+
+    @media (min-width: 1600px) {
+      .sm-ad-rail {
+        width: 148px !important;
+        padding: 16px 12px !important;
+      }
+      .sm-ad-rail-left { left: 20px !important; }
+      .sm-ad-rail-right { right: 20px !important; }
+    }
+
+    /* Gaya Kod QR dalam banner sisi desktop */
+    .sm-ad-qr {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 10px;
+      margin: 10px auto 6px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .sm-ad-qr img {
+      display: block;
+      width: 104px;
+      height: 104px;
+      border-radius: 4px;
+    }
+    .sm-ad-note {
+      font-size: 10px;
+      color: #a1a7b5;
+      line-height: 1.3;
+      margin-top: 2px;
+      margin-bottom: 8px;
     }
   </style>
 </head>
@@ -107,15 +635,15 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/">
-        <span class="brand-badge">SM</span>
+        <span class="brand-mark" style="overflow:hidden;padding:0;display:grid;place-items:center;"><img src="logo.png?v=2" alt="Suib Media" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.onerror=null;this.parentElement.textContent='SM';" /></span>
         <span>
-          <span class="brand-title">SUIB MEDIA</span><br />
+          <span class="brand-name">SUIB MEDIA</span><br />
           <span class="brand-sub">Berita Tech &bull; Malaysia</span>
         </span>
       </a>
       <nav class="nav-actions">
         <a class="btn" href="/index.html">Media Kit</a>
-        <a class="btn btn-primary" href="https://shopee.com.my" target="_blank" rel="noopener noreferrer">Shopee</a>
+        <a class="btn btn-primary" href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer">Shopee</a>
       </nav>
     </div>
   </header>
@@ -124,150 +652,589 @@
     <section class="hero">
       <div class="pill">
         <span class="dot"></span>
-        <span>Kemas Kini Harian &bull; Tech &amp; AI</span>
+        <span>Editor: ALI</span>
       </div>
       <h1>Suib Media Tech News.</h1>
-      <p class="subtitle">Liputan pantas teknologi, AI, dan peranti terbaru untuk pembaca Malaysia.</p>
+      <p class="subtitle">
+        Rangkuman teknologi, AI, keselamatan siber dan automotif yang ditulis ringkas dalam bahasa mudah faham untuk pembaca Malaysia.
+      </p>
     </section>
 
-    <section class="promo-banner">
+    <section class="promo">
       <div>
         <div class="promo-title">Nak cari gajet yang kami review dengan harga promo?</div>
         <div class="promo-sub">Terus ke Shopee Showcase rasmi Suib Farouk.</div>
       </div>
-      <a class="btn btn-primary" href="https://shopee.com.my" target="_blank" rel="noopener noreferrer">Beli Harga Promo Di Sini</a>
+      <a class="btn btn-primary" href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer">Beli Harga Promo Di Sini</a>
     </section>
 
     <section class="filters" aria-label="Penapis kategori">
       <button class="chip active" type="button" data-cat="Semua">Semua</button>
+      <button class="chip" type="button" data-cat="AI &amp; Cloud">AI &amp; Cloud</button>
       <button class="chip" type="button" data-cat="EV &amp; Auto">EV &amp; Auto</button>
       <button class="chip" type="button" data-cat="Smartphone">Smartphone</button>
       <button class="chip" type="button" data-cat="Gadget">Gadget</button>
-      <button class="chip" type="button" data-cat="AI &amp; Cloud">AI &amp; Cloud</button>
     </section>
 
     <div class="status-bar">
-      <span id="statusText">Memuatkan berita daripada news.json...</span>
-      <span id="countText">0 artikel</span>
+      <span>Dihimpunkan &amp; disunting oleh <strong>ALI</strong></span>
+      <span id="countText">20 artikel</span>
     </div>
 
     <section id="newsGrid" class="grid" aria-live="polite"></section>
   </main>
 
+  <footer class="footer">
+    <div class="container">
+      &copy; 2026 Suib Media. Semua pautan sumber terus ke laporan media asal.
+    </div>
+  </footer>
+
   <script>
     (function () {
+      const ARTICLES = [
+  {
+    editor: "ALI",
+    category: "AI & Cloud",
+    region: "Malaysia",
+    kicker: "TERKINI",
+    published_at: "2027-01-01T03:56:31Z",
+    url: "berita/mengabaikan-penghargaan-mahkamah-perindustrian-boleh-menyebabkan.html",
+    title: "Mengabaikan Penghargaan Mahkamah Perindustrian Boleh Menyebabkan Kerugian Jutaan Ringgit kepada Majikan",
+    summary: "Majikan yang mengabaikan keputusan Mahkamah Perindustrian berisiko menanggung liabiliti kewangan berbilion ringgit, menurut laporan Free Malaysia Today. Kes-kes terkini menonjolkan kepentingan pematuhan undangâundang buruh demi kestabilan perniagaan dan kesejahteraan pekerja.",
+    sources: [ { name: "Free Malaysia Today", url: "https://www.freemalaysiatoday.com/category/nation/2027/01/01/ignoring-industrial-court-awards-can-cost-employers-millions" }, { name: "The Vibes", url: "https://www.thevibes.com/articles/news/131413/abang-johari-prioritises-jobs-and-cost-of-living-relief-in-sarawaks-2027-agenda" } ]
+  },
+  {
+    editor: "ALI",
+    category: "EV & Auto",
+    region: "Malaysia",
+    kicker: "TERKINI",
+    published_at: "2027-01-01T03:56:29Z",
+    url: "berita/jpj-tegas-tindakan-terhadap-pemilik-kenderaan-mewah-eksploitasi-c.html",
+    title: "JPJ Tegas Tindakan Terhadap Pemilik Kenderaan Mewah Eksploitasi Cukai Jalan Murah",
+    summary: "Jabatan Pengangkutan Jalan (JPJ) sedang memulakan siasatan terhadap 1,655 pemilik kenderaan mewah yang didapati menggunakan helah untuk menikmati kadar cukai jalan yang lebih rendah. Langkah ini diambil untuk menutup celah undang-undang yang menguntungkan segelintir individu.",
+    sources: [ { name: "Free Malaysia Today", url: "https://www.freemalaysiatoday.com/category/nation/2027/01/01/jpj-cracks-down-on-luxury-vehicle-owners-exploiting-cheaper-road-tax" }, { name: "The Vibes", url: "https://www.thevibes.com/articles/news/131416/some-1655-luxury-cars-face-jpj-action-over-cheaper-road-tax-loophole" } ]
+  },
+        {
+          editor: "ALI",
+          category: "Gadget",
+          region: "Malaysia",
+          kicker: "Penstriman",
+          published_at: "2027-01-01T08:00:00Z",
+          url: "berita/sooka-naik-harga-pelan-premium-februari-2027.html",
+          title: "Sooka Naikkan Harga Pelan Premium ke RM118.90 Sebulan Bermula 1 Feb 2027",
+          summary: "Pelan Premium Sooka meningkat daripada RM50.90 kepada RM118.90 sebulan bermula 1 Februari 2027, manakala pelan mudah alih kekal tanpa perubahan.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2027593791/" },
+            { name: "sooka Support (Rasmi)", url: "https://support.sooka.my/" }
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "Gadget",
+          region: "Global",
+          kicker: "e-Permainan",
+          published_at: "2026-12-31T22:00:00Z",
+          url: "berita/gta-vi-terjual-65-juta-unit-5-7-bilion.html",
+          title: "GTA VI Terjual 65.4 Juta Unit & Jana Kutipan $5.7 Bilion (~RM23.81 Bilion)",
+          summary: "Menurut anggaran Alinea Analytics, GTA VI kini mencecah 65.4 juta unit jualan dengan kutipan mencecah $5.7 bilion, melonjak tinggi sepanjang musim perayaan hujung tahun.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2026593776/" },
+            { name: "VICE", url: "https://www.vice.com/en/article/gta-6-sales-revenue-december-2026/" },
+            { name: "MLQ.ai", url: "https://mlq.ai/" }
+          
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "Smartphone",
+          region: "Global",
+          kicker: "Tablet",
+          published_at: "2026-12-31T20:00:00Z",
+          url: "berita/honor-tablet-x10-note-skrin-lebar-7-5-inci.html",
+          title: "Honor Tablet X10 Note Rasmi: Skrin Lebar 7.5″ 120Hz, Bateri 9,000mAh & IP69K",
+          summary: "Honor melancarkan Tablet X10 Note di China dengan skrin lebar 7.5 inci 120Hz, Snapdragon 4 Gen 4, bateri 9,000mAh serta harga bermula sekitar RM1,100.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2026593777/" },
+            { name: "Notebookcheck", url: "https://www.notebookcheck.net/" },
+            { name: "Fuzz.my", url: "https://fuzz.my/" }
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "Smartphone",
+          region: "Global",
+          kicker: "Samsung",
+          published_at: "2026-12-31T18:00:00Z",
+          url: "berita/samsung-galaxy-s27-pelancaran-17-februari-2027.html",
+          title: "Samsung Galaxy S27 Mungkin Dilancarkan 17 Februari 2027 — Ini Butiran Awal",
+          summary: "Menurut laporan Sammobile, siri Samsung Galaxy S27 dijangka dilancarkan lebih awal pada 17 Februari 2027 dengan empat model termasuk Galaxy S27 Pro.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2026593769/" },
+            { name: "Fuzz.my", url: "https://fuzz.my/" },
+            { name: "Andro-News", url: "https://andro-news.com/" }
+          
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Kewangan",
+          published_at: "2026-12-31T16:00:00Z",
+          url: "berita/pelanggan-bank-pampasan-penuh-kelemahan-sekuriti.html",
+          title: "Pelanggan Bank Berhak Dapat Pampasan Penuh Jika Sistem Sekuriti Bank Lemah",
+          summary: "Selari dengan rangka kerja BNM, pelanggan bank berhak menerima pampasan penuh jika siasatan mendapati kerugian transaksi berpunca daripada kelemahan sistem sekuriti bank.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2026593766/" },
+            { name: "The Star", url: "https://www.thestar.com.my/business/business-news/2026/12/31/customers-entitled-to-full-compensation-for-losses-due-to-weakness-in--bank-security-systems" },
+            { name: "NST", url: "https://www.nst.com.my/" }
+          
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Kecerdasan Buatan",
+          published_at: "2026-12-31T14:00:00Z",
+          url: "berita/anthropic-tangkis-cubaan-godam-model-ai.html",
+          title: "Anthropic Tangkis Percubaan Godam Serupa Insiden Kecurian Model Gemini Google",
+          summary: "Anthropic berjaya menggagalkan cubaan penggodaman serupa yang menimpa Google baru-baru ini; tiada kod sumber, data pelanggan atau model AI berjaya dicuri.",
+          sources: [
+            { name: "Amanz", url: "https://cms.amanz.my/2026593765/" },
+            { name: "Forbes Middle East", url: "https://www.forbesmiddleeast.com/" },
+            { name: "Mashable", url: "https://mashable.com/" }
+          
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "Gadget",
+          region: "Global",
+          kicker: "Perkakasan PC",
+          published_at: "2026-12-31T12:00:00Z",
+          url: "berita/intel-telemetry-app-tulis-data-berlebihan-ssd.html",
+          title: "Aplikasi Telemetri Intel Dikesan Tulis Data Berlebihan Sehingga 11.5GB Sehari ke SSD",
+          summary: "Pengguna menemui isu pada Intel Computing Improvement Program yang menulis semula dua fail kecil menjadi sehingga 11.5GB dalam sehari pada SSD komputer riba.",
+          sources: [
+            { name: "Lowyat.NET", url: "https://www.lowyat.net/2026/412393/intel-telemetry-app-found-performing-excessive-write-on-laptop-ssd/" },
+            { name: "TechPowerUp", url: "https://www.techpowerup.com/" },
+            { name: "MLQ.ai", url: "https://mlq.ai/" }
+          
+          
+          ]
+        },
+        {
+          editor: "ALI",
+          category: "Smartphone",
+          region: "Global",
+          kicker: "Apple / iOS",
+          published_at: "2026-12-31T10:00:00Z",
+          url: "berita/ios-27-4-perubahan-butang-camera-control-iphone.html",
+          title: "iOS 27.4 Beri Bayangan Butang Camera Control iPhone Masa Depan Lebih Ringkas",
+          summary: "Kod beta iOS 27.4 yang ditemui @itspdfu menunjukkan Apple mungkin menggugurkan komponen peka sentuhan pada butang Camera Control model iPhone akan datang.",
+          sources: [
+            { name: "Lowyat.NET", url: "https://www.lowyat.net/2026/412388/ios-27-4-camera-control-button-change/" },
+            { name: "AppleInsider", url: "https://appleinsider.com/" },
+            { name: "@itspdfu (X)", url: "https://x.com/itspdfu" }
+          
+          ]
+        },
+
+        {
+          id: 1,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Semikonduktor & AI",
+          published_at: "2026-12-31T08:00:00Z",
+          title: "Industri Semikonduktor Pulau Pinang Terus Rancak Dipacu Permintaan AI",
+          summary: "Permintaan global terhadap cip AI terus menghidupkan pelaburan di Pulau Pinang sepanjang 2026. Ekosistem tempatan daripada pemasangan, pengujian hingga automasi kini berpeluang naik ke rantaian nilai yang lebih tinggi.",
+          sources: [
+            { name: "Berita Harian", url: "https://www.bharian.com.my/amp/bisnes/lain-lain/2026/12/1783501/industri-semikonduktor-pulau-pinang-terus-rancak-dipacu-ai" },
+            { name: "NST", url: "https://www.nst.com.my/business/corporate/2026/12/1609709/penangs-semiconductor-industry-rides-ai-wave-eyes-higher-value?source=widget" },
+            { name: "Bernama", url: "https://bernama.com/bm/news.php?id=2569903" }
+          ]
+        },
+        {
+          id: 2,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Serantau",
+          kicker: "Keselamatan Perbankan",
+          published_at: "2026-12-31T07:30:00Z",
+          title: "Serangan Siber Maybank2u SG: 1,160 Pelanggan Terjejas, SGD 227,000 Dipulangkan",
+          summary: "Maybank Singapore memulangkan semula dana pelanggan selepas serangan siber pada 24 Disember lalu. Siasatan MAS dan CSA mendapati dua kelemahan pengesahan menjadi punca sebelum kedua-duanya ditutup sepenuhnya.",
+          sources: [
+            { name: "The Straits Times", url: "https://www.straitstimes.com/singapore/maybank-has-reimbursed-customers-whose-funds-were-transferred-without-authorisation-in-cyberattack" },
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/31/mas-and-csa-trace-sgd-227000-maybank-singapore-breach-to-two-flaws-customers-reimbursed/" },
+            { name: "NST", url: "https://www.nst.com.my/business/corporate/2026/12/1609851/maybank-singapore-reimburses-customers-affected-cyberattack" }
+          ]
+        },
+        {
+          id: 3,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Amaran Siber",
+          published_at: "2026-12-31T06:00:00Z",
+          title: "Serangan Siber Lumpuhkan Sistem Tiket: Ejen Pelancongan Malaysia Berisiko Rugi Jutaan Ringgit",
+          summary: "MATTA memberi amaran mengenai pencerobohan sistem tiket penerbangan yang menyaksikan tiket dikeluarkan tanpa kebenaran. Ejen digesa mengetatkan kawalan akses dan segera membuat laporan sekiranya mengesan transaksi pelik.",
+          sources: [
+            { name: "Bernama", url: "https://www.bernama.com/bm/jenayah_mahkamah/news.php?id=2653335" },
+            { name: "NST", url: "https://www.nst.com.my/news/nation/2026/12/1609242/matta-warns-cyberattack-travel-ticketing-agents" },
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/" }
+          ]
+        },
+        {
+          id: 4,
+          editor: "ALI",
+          category: "Gadget",
+          region: "Malaysia",
+          kicker: "Peraturan Penerbangan",
+          published_at: "2026-12-30T16:00:00Z",
+          title: "Malaysia Airlines Haramkan Power Bank Melebihi 100Wh Mulai 1 Januari 2027",
+          summary: "Penumpang hanya dibenarkan membawa maksimum dua unit power bank bawah 100Wh dalam kabin. Ia tidak boleh diletakkan di ruang atas kepala dan dilarang digunakan untuk mengecas peranti sepanjang penerbangan.",
+          sources: [
+            { name: "The Star", url: "https://www.thestar.com.my/news/nation/2026/12/30/mas-introduces-new-power-bank-rules-passengers-limited-to-two-devices-from-jan-1" },
+            { name: "Buletin TV3", url: "https://www.buletintv3.my/nasional/malaysia-airlines-larang-power-bank-melebihi-100wh-mulai-esok/" },
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/30/malaysia-airlines-power-bank-restriction-iata-2027/" }
+          ]
+        },
+        {
+          id: 5,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Privasi Digital",
+          published_at: "2026-12-30T12:00:00Z",
+          title: "Meta Gugurkan Rayuan, Denda €25 Juta Itali Atas Isu Data Pilihan Raya Kini Dikuatkuasakan",
+          summary: "Meta menghentikan rayuan mahkamah terhadap denda €25 juta yang dikenakan pihak berkuasa privasi Itali berhubung pengumpulan data pengguna melalui ciri Election Day Information pada 2022.",
+          sources: [
+            { name: "The Star", url: "https://www.thestar.com.my/tech/tech-news/2026/12/30/meta-drops-appeal-against-25-million-fine-for-italy-election-data-collection-regulator-says" },
+            { name: "Euronext", url: "https://live.euronext.com/en/financial-news/meta-drops-appeal-against-eur25-million-fine-italy-election-data-collection" },
+            { name: "Pasquale Pillitteri", url: "https://pasqualepillitteri.it/en/news/50621/meta-italy-25-million-fine-election-data" }
+          ]
+        },
+        {
+          id: 6,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Fintech",
+          published_at: "2026-12-30T09:00:00Z",
+          title: "Had Sementara RM10,000 Transaksi Digital Bank Terpakai Setiap Transaksi, Bukan Had Harian",
+          summary: "Persatuan perbankan menjelaskan had RM10,000 bagi pembayaran digital terpilih hanya terhad untuk satu transaksi pada satu masa, bertujuan mengekang pemindahan dana tanpa kebenaran berskala besar.",
+          sources: [
+            { name: "Berita Harian", url: "https://www.bharian.com.my/bisnes/lain-lain/2026/12/1781292/had-rm10000-terpakai-setiap-transaksi-bukan-had-harian-persatuan" },
+            { name: "The Star", url: "https://www.thestar.com.my/business/business-news/2026/12/30/rm10000-limit-applies-per-transaction-not-daily-limit---banking-associations" },
+            { name: "NST", url: "https://www.nst.com.my/news/nation/2026/12/1602346/paynet-imposes-rm10000-transaction-limit-amid-cyberattack-concerns" }
+          ]
+        },
+        {
+          id: 7,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Undang-Undang Siber",
+          published_at: "2026-12-29T15:00:00Z",
+          title: "Akta Jenayah Siber 2026 Berkuat Kuasa 1 Januari 2027 — Fokus Ancaman Deepfake & AI",
+          summary: "Akta Jenayah Siber 2026 (Akta 889) menggantikan undang-undang lama 1997 bermula esok. Skopnya kini lebih menyeluruh, meliputi kecurian identiti, penyebaran imej intim tanpa izin serta penyalahgunaan AI.",
+          sources: [
+            { name: "Berita RTM", url: "https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/akta-jenayah-siber-2026-berkuat-kuasa-1-januari-2027/" },
+            { name: "Astro Awani", url: "https://www.astroawani.com/berita-malaysia/akta-jenayah-siber-perluas-perlindungan-kepada-keselamatan-manusia-identiti-digital" }
+          ]
+        },
+        {
+          id: 8,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Serantau",
+          kicker: "Cip Nvidia",
+          published_at: "2026-12-29T11:00:00Z",
+          title: "Megaspeed Didakwa di Singapura dalam Siasatan Pemindahan Haram Pelayan Cip Nvidia",
+          summary: "Megaspeed International Pte Ltd berdepan dua pertuduhan bersubahat memindahkan pelayan cip Nvidia secara haram, menjadikan isu pengaliran cip AI di rantau ini terus menjadi perhatian ketat pihak berkuasa.",
+          sources: [
+            { name: "The Star", url: "https://www.thestar.com.my/business/business-news/2026/12/29/megaspeed-charged-in-singapores-nvidia-probe" },
+            { name: "Singapore Law Watch", url: "https://www.singaporelawwatch.sg/Headlines/userid/2/megaspeed-handed-2-charges-over-crime-benefits-involving-us16184-million" },
+            { name: "Singapore Police Force", url: "https://www.police.gov.sg/media-hub/news/2026/12/20261228_megaspeed_international_pte_ltd_charged_for_conspiring_to_illegally_transfer_servers_containing_nvidia_chips_which_were_benefits_of_criminal_conduct" }
+          ]
+        },
+        {
+          id: 9,
+          editor: "ALI",
+          category: "Gadget",
+          region: "Malaysia",
+          kicker: "E-Dompet",
+          published_at: "2026-12-29T08:00:00Z",
+          title: "Caj MDR 0.5% TNG eWallet Bermula 1 Januari 2027: SAMENTA Gesa BNM Tetapkan Had Kadar",
+          summary: "Pengecualian MDR berakhir penghujung Disember ini dan caj 0.5% mula dikenakan ke atas peniaga bagi bayaran QR tertentu. Peniaga kecil layak menerima rebat penuh, sementara SAMENTA meminta BNM mengawal kadar caj.",
+          sources: [
+            { name: "Berita Harian", url: "https://www.bharian.com.my/bisnes/lain-lain/2026/12/1781324/samenta-gesa-bnm-tetapkan-had-kadar-caj-mdr-bagi-penyedia-e-dompet" },
+            { name: "NST", url: "https://www.nst.com.my/news/nation/2026/12/1596653/tng-ewallet-impose-05pct-merchant-fee-jan-1" },
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/11/tng-ewallet-mdr-0-5-pct-time-to-go-back-to-cash/" }
+          ]
+        },
+        {
+          id: 10,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Dasar Cip AI",
+          published_at: "2026-12-28T16:00:00Z",
+          title: "Akta Kawalan Eksport Cip AI AS (ECMA) Berkuat Kuasa 1 Januari 2027 Tanpa Tandatangan Trump",
+          summary: "Undang-undang baharu AS ini mengharamkan lesen eksport cip AI canggih ke China dan menaikkan denda pelanggaran hingga AS$1.2 juta bagi setiap kesalahan walaupun tanpa tandatangan Presiden.",
+          sources: [
+            { name: "CBS News", url: "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/" },
+            { name: "The Star", url: "https://www.thestar.com.my/business/business-news/2026/12/28/trump-will-not-sign-china-ai-chip-bill-but-will-let-it-become-law" },
+            { name: "ThinkChina", url: "https://www.thinkchina.sg/politics/trumps-taiwan-china-claim-risky-bid-soothe-beijing-over-chip-curbs" }
+          ]
+        },
+        {
+          id: 11,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Regulasi AI",
+          published_at: "2026-12-28T12:00:00Z",
+          title: "China Bentang Draf Pertama Undang-Undang AI Nasional dengan 81 Perkara",
+          summary: "Kongres Rakyat Kebangsaan China memulakan semakan draf undang-undang AI yang menekankan pengelasan risiko, pengawasan keselamatan serta tanggungjawab undang-undang pembangun teknologi berkenaan.",
+          sources: [
+            { name: "The Star", url: "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/28/china039s-parliament-to-review-ai-bill-draft-submitted-on-monday-dec-28" },
+            { name: "CEA Digital Law", url: "https://ceadigilaw.org/en/blog/chinas-first-draft-ai-law-reaches-the-npc-standing-committee/" },
+            { name: "TMCnet", url: "https://insight.tmcnet.com/insight/china-reviews-first-comprehensive-ai-bill-with-tiered-rules-1b7e54" }
+          ]
+        },
+        {
+          id: 12,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Keselamatan AI",
+          published_at: "2026-12-27T14:00:00Z",
+          title: "Google Tambah Sekatan Keselamatan pada Gemini bagi Cegah Penyalahgunaan Kriptografi",
+          summary: "Google memasang guardrails baharu pada model Gemini untuk menyekat percubaan melemahkan penyulitan data, sambil mengekalkan ruang untuk penyelidikan pertahanan dan teknologi pasca-kuantum.",
+          sources: [
+            { name: "TechCrunch", url: "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" },
+            { name: "Engadget", url: "https://www.engadget.com/2358596/google-finally-pledges-to-stop-gemini-breaking-widely-used-cryptography/" },
+            { name: "TechRepublic", url: "https://www.techrepublic.com/article/news-google-gemini-cryptography-safeguards/" }
+          ]
+        },
+        {
+          id: 13,
+          editor: "ALI",
+          category: "Smartphone",
+          region: "Global",
+          kicker: "Telekomunikasi",
+          published_at: "2026-12-27T10:00:00Z",
+          title: "Vodafone UK Sahkan Serangan Siber Jejas Maklumat Terhad Sebilangan Pelanggan",
+          summary: "Insiden pencerobohan yang dikesan pada 22 Disember membolehkan pihak luar mencapai data terhad segelintir pelanggan di UK. Sistem terjejas sudah ditutup dan mangsa dimaklumkan secara terus.",
+          sources: [
+            { name: "TechCrunch", url: "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/" },
+            { name: "Fish4News", url: "https://fish4news.co.uk/vodafone-uk-cyberattack-customer-data-breach/" },
+            { name: "Tech Digest", url: "https://www.techdigest.tv/2026/12/everything-you-need-to-know-about-the-vodafone-cyber-attack.html" }
+          ]
+        },
+        {
+          id: 14,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Ancaman Ejen AI",
+          published_at: "2026-12-23T12:00:00Z",
+          title: "Cloudflare Catat Lonjakan 3,000% Panggilan Kecemasan Siber Akibat Serangan Ejen AI",
+          summary: "Unit REACT Cloudflare merekodkan peningkatan mendadak kes serangan siber autonomi yang menyasarkan pelayan pembangunan (dev/staging). Dalam satu insiden, 28 GB data sempat ditarik menggunakan satu token read-only.",
+          sources: [
+            { name: "Cloudflare Blog", url: "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/" },
+            { name: "TechCrunch", url: "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/" },
+            { name: "Pebblous", url: "https://blog.pebblous.ai/blog/cloudflare-ai-attack-dev-servers/en/" }
+          ]
+        },
+        {
+          id: 15,
+          editor: "ALI",
+          category: "EV & Auto",
+          region: "Malaysia",
+          kicker: "Mobiliti Elektrik",
+          published_at: "2026-12-21T10:00:00Z",
+          title: "Skuter Elektrik Tempatan Lytron LE-70 Pro Rasmi di Malaysia pada Harga Promosi RM4,888",
+          summary: "Lytron melancarkan dua model CKD, LE-70 Pro dan Pro GT, bermula RM4,888 dan RM5,388 bagi 500 pembeli terawal. Motor 4 kW puncak serta bateri LFP boleh tanggal memberi jarak gerak sehingga 105 km.",
+          sources: [
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/21/lytron-le-70-pro-malaysia-electric-scooter-with-up-to-105km-range-priced-from-rm4888/" },
+            { name: "Paultan.org", url: "https://paultan.org/2026/12/24/lytron-le-70-pro-pro-gt-electric-motorcycles-launched-in-malaysia-up-to-105-km-range-from-rm4888/" },
+            { name: "Engear", url: "https://engear.tv/ev/2026/12/21/lytron-le-70-pro-rasmi-di-pasaran-malaysia-harga-promosi-dari-rm4888/618451/" }
+          ]
+        },
+        {
+          id: 16,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Malaysia",
+          kicker: "Infrastruktur Cloud",
+          published_at: "2026-12-17T15:00:00Z",
+          title: "Pusat Data Malaysia Diwajibkan Capai PUE 1.4–1.7, 30% Tenaga Boleh Baharu & Kandungan Tempatan",
+          summary: "Projek pusat data baharu kini perlu memenuhi kecekapan tenaga yang lebih ketat, menggunakan sekurang-kurangnya 30% tenaga boleh baharu dan mengutamakan vendor tempatan dalam kerja kejuruteraan serta penyelenggaraan.",
+          sources: [
+            { name: "Astro Awani", url: "https://www.astroawani.com/berita-malaysia/puat-data-diwajibkan-capai-pue-14-17-guna-minimum-30-peratus-tenaga-boleh-baharu-miti" },
+            { name: "Berita Harian", url: "https://www.bharian.com.my/luminate/1740340/mida-wajibkan-syarat-kandungan-tempatan-30-peratus-bagi-projek-pusat-data" },
+            { name: "Harian Metro", url: "https://www.hmetro.com.my/bisnes/2026/11/1437839/kerajaan-tetapkan-minimum-30-peratus-kandungan-tempatan-bagi-projek-pusat" }
+          ]
+        },
+        {
+          id: 17,
+          editor: "ALI",
+          category: "EV & Auto",
+          region: "Malaysia",
+          kicker: "Pelancaran EV",
+          published_at: "2026-12-17T10:00:00Z",
+          title: "BYD Sealion 8 EV Rasmi Masuk Malaysia Pada Harga RM238,800–RM258,800 Dengan Flash Charging",
+          summary: "SUV elektrik tujuh tempat duduk ini menjadi model pertama BYD di Malaysia yang membawa pengecasan ultra-pantas Flash Charging dan sokongan V2L 3.6 kW untuk kegunaan luar.",
+          sources: [
+            { name: "Paultan.org", url: "https://paultan.org/2026/12/17/byd-sealion-8-ev-malaysia-launch/" },
+            { name: "SoyaCincau", url: "https://soyacincau.com/2026/12/10/byd-sealion-8-malaysia-launch-17-dec-teaser/" },
+            { name: "SoyaCincau (Pra-tonton)", url: "https://soyacincau.com/2026/11/27/byd-sealion-8-1st-official-appearance-malaysia-camo/" }
+          ]
+        },
+        {
+          id: 18,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Kebocoran Data",
+          published_at: "2026-12-17T08:00:00Z",
+          title: "AT&T Setuju Bayar AS$59 Juta Kepada 43 Negeri AS Atas Dua Kebocoran Data Besar",
+          summary: "Penyelesaian dengan 43 peguam negara negeri AS ini menyusul insiden yang mendedahkan rekod lebih 70 juta pelanggan, sekali gus mewajibkan AT&T memperkukuh penyulitan dan pengawasan vendor.",
+          sources: [
+            { name: "NCDOJ", url: "https://ncdoj.gov/attorney-general-jeff-jackson-reaches-59-million-settlement-with-att-over-two-major-data-breaches/" },
+            { name: "Law Commentary", url: "https://www.lawcommentary.com/articles/att-90-million-fcc-data-breach-settlement" },
+            { name: "OptMsg", url: "https://optmsg.com/go/att-breach-ig" }
+          ]
+        },
+        {
+          id: 19,
+          editor: "ALI",
+          category: "AI & Cloud",
+          region: "Global",
+          kicker: "Data Pengguna",
+          published_at: "2026-12-07T14:00:00Z",
+          title: "Kebocoran Data DoorDash Dedah Alamat Lebih 273 Juta Pengguna",
+          summary: "Serangan siber berbantukan AI automatik terhadap DoorDash menyebabkan kira-kira 273.9 juta alamat e-mel unik bersama nama, nombor telefon dan alamat penghantaran bocor ke tangan pihak tidak bertanggungjawab.",
+          sources: [
+            { name: "TechCrunch", url: "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/" },
+            { name: "Engadget", url: "https://www.engadget.com/2338477/last-weeks-doordash-data-breach-reportedly-impacted-more-than-273-million-people/" },
+            { name: "PPC Land", url: "https://ppc.land/doordash-breach-exposed-273-9m-email-addresses-have-i-been-pwned-says/" }
+          ]
+        },
+        {
+          id: 20,
+          editor: "ALI",
+          category: "Smartphone",
+          region: "Malaysia",
+          kicker: "Rangkaian 5G",
+          published_at: "2026-07-01T08:00:00Z",
+          title: "U Mobile Selesai Beralih ke Rangkaian ULTRA5G Sendiri & Tamatkan Perjanjian Borong DNB",
+          summary: "Peralihan penuh ke rangkaian ULTRA5G dengan liputan melepasi 85% kawasan berpenduduk ini menjadi antara pencapaian telekomunikasi paling menonjol di Malaysia sepanjang 2026.",
+          sources: [
+            { name: "The Star", url: "https://www.thestar.com.my/business/business-news/2026/07/01/u-mobile-completes-transition-to-own-5g-network-exits-dnb-wholesale-deal" },
+            { name: "Astro Awani", url: "https://www.astroawani.com/berita-bisnes/u-mobile-selesai-beralih-kepada-rangkaian-5g-sendiri-keluar-daripada-perjanjian-borong-dnb" },
+            { name: "Bernama", url: "https://www.bernama.com/en/news.php?id=2575415" }
+          ]
+        }
+      ];
+
+      const ICONS = {
+        "AI & Cloud": `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>`,
+        "EV & Auto": `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>`,
+        "Smartphone": `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>`,
+        "Gadget": `<svg class="thumb-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h2M17 10h.01M17 14h.01"/></svg>`
+      };
+
+      const THUMB_CLASS = {
+        "AI & Cloud": "thumb-ai",
+        "EV & Auto": "thumb-ev",
+        "Smartphone": "thumb-phone",
+        "Gadget": "thumb-gadget"
+      };
+
       const grid = document.getElementById("newsGrid");
-      const statusText = document.getElementById("statusText");
       const countText = document.getElementById("countText");
       const chips = Array.from(document.querySelectorAll(".chip"));
-
-      let allItems = [];
       let activeCategory = "Semua";
 
-      function isSafeUrl(url) {
-        if (typeof url !== "string") return false;
-        const trimmed = url.trim();
-        if (!/^https?:\/\//i.test(trimmed)) return false;
-        if (/(example\.com|localhost|127\.0\.0\.1|placeholder)/i.test(trimmed)) return false;
-        return true;
-      }
-
-      function inferCategory(item) {
-        if (item.category && typeof item.category === "string") return item.category.trim();
-        const text = `${item.title || ""} ${item.summary || ""} ${item.source || ""}`.toLowerCase();
-        if (/\b(ev|tesla|auto|car|battery|bateri|vehicle|skuter)\b/.test(text)) return "EV & Auto";
-        if (/\b(iphone|android|phone|smartphone|pixel|galaxy|5g|vodafone)\b/.test(text)) return "Smartphone";
-        if (/\b(ai|llm|model|cloudflare|cloud|gpu|chip|security|siber|data)\b/.test(text)) return "AI & Cloud";
-        return "Gadget";
-      }
-
       function formatDate(iso) {
-        if (!iso) return "Terkini";
         const d = new Date(iso);
         if (Number.isNaN(d.getTime())) return "Terkini";
-        return d.toLocaleString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
-      }
-
-      function getSafeSources(item) {
-        const list = [];
-        if (Array.isArray(item.sources)) {
-          for (const s of item.sources) {
-            if (s && isSafeUrl(s.url)) {
-              list.push({ name: (s.name || "Sumber").trim(), url: s.url.trim() });
-            }
-          }
-        }
-        if (!list.length && isSafeUrl(item.link)) {
-          list.push({ name: (item.source || "Sumber Rasmi").trim(), url: item.link.trim() });
-        }
-        return list;
-      }
-
-      function renderEmpty(message) {
-        grid.innerHTML = "";
-        const box = document.createElement("div");
-        box.className = "empty-state";
-        box.textContent = message;
-        grid.appendChild(box);
-        countText.textContent = "0 artikel";
+        return d.toLocaleDateString("ms-MY", { day: "2-digit", month: "short", year: "numeric" });
       }
 
       function render() {
-        const filtered = activeCategory === "Semua"
-          ? allItems
-          : allItems.filter((item) => item._category === activeCategory);
-
-        if (!filtered.length) {
-          renderEmpty("Tiada berita sahih untuk kategori ini buat masa ini.");
-          return;
-        }
+        const list = activeCategory === "Semua"
+          ? ARTICLES
+          : ARTICLES.filter((item) => item.category === activeCategory);
 
         grid.innerHTML = "";
         const frag = document.createDocumentFragment();
 
-        for (const item of filtered) {
+        for (const item of list) {
           const card = document.createElement("article");
           card.className = "card";
 
-          const meta = document.createElement("div");
-          meta.className = "card-meta";
-          const tag = document.createElement("span");
-          tag.className = "tag";
-          tag.textContent = item._category;
-          const dateEl = document.createElement("span");
-          dateEl.textContent = formatDate(item.published_at);
-          meta.append(tag, dateEl);
+          const thumb = document.createElement("div");
+          thumb.className = `thumb ${THUMB_CLASS[item.category] || "thumb-ai"}`;
+          thumb.innerHTML = `
+            <div class="thumb-top">
+              <span class="thumb-badge">${item.category}</span>
+              <span class="thumb-region">${item.region}</span>
+            </div>
+            <div class="thumb-bottom">
+              <span class="thumb-kicker">${item.kicker}</span>
+              ${ICONS[item.category] || ICONS["AI & Cloud"]}
+            </div>
+          `;
 
-          const primaryUrl = item._sources[0].url;
-          const titleEl = document.createElement("h2");
+          const body = document.createElement("div");
+          body.className = "card-body";
+
+          const meta = document.createElement("div");
+          meta.className = "meta-row";
+          meta.innerHTML = `<span>${formatDate(item.published_at)}</span>`;
+
+          const title = document.createElement("h2");
           const titleLink = document.createElement("a");
-          titleLink.href = primaryUrl;
+          titleLink.href = item.sources[0].url;
           titleLink.target = "_blank";
           titleLink.rel = "noopener noreferrer";
           titleLink.textContent = item.title;
-          titleEl.appendChild(titleLink);
+          title.appendChild(titleLink);
 
-          const summaryEl = document.createElement("p");
-          summaryEl.textContent = item.summary || "Ringkasan berita tersedia di sumber asal.";
+          const summary = document.createElement("p");
+          summary.textContent = item.summary;
 
           const footer = document.createElement("div");
           footer.className = "card-footer";
 
-          const editorLine = document.createElement("div");
-          editorLine.className = "editor-line";
-          editorLine.textContent = `Editor: ${item.editor || "ALI"}`;
+          const editor = document.createElement("div");
+          editor.className = "editor";
+          editor.textContent = `Editor: ${item.editor}`;
 
-          const sourcesLine = document.createElement("div");
-          sourcesLine.className = "sources-line";
-          const label = document.createElement("span");
-          label.textContent = "Sumber:";
-          sourcesLine.appendChild(label);
+          const sources = document.createElement("div");
+          sources.className = "sources";
+          const lbl = document.createElement("span");
+          lbl.textContent = "Sumber:";
+          sources.appendChild(lbl);
 
-          item._sources.forEach((src, idx) => {
-            if (idx > 0) {
+          item.sources.forEach((src, i) => {
+            if (i > 0) {
               const sep = document.createElement("span");
               sep.textContent = "|";
-              sourcesLine.appendChild(sep);
+              sources.appendChild(sep);
             }
             const a = document.createElement("a");
             a.className = "source-link";
@@ -275,16 +1242,17 @@
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.textContent = src.name;
-            sourcesLine.appendChild(a);
+            sources.appendChild(a);
           });
 
-          footer.append(editorLine, sourcesLine);
-          card.append(meta, titleEl, summaryEl, footer);
+          footer.append(editor, sources);
+          body.append(meta, title, summary, footer);
+          card.append(thumb, body);
           frag.appendChild(card);
         }
 
         grid.appendChild(frag);
-        countText.textContent = `${filtered.length} artikel`;
+        countText.textContent = `${list.length} artikel`;
       }
 
       chips.forEach((chip) => {
@@ -295,45 +1263,192 @@
         });
       });
 
-      async function loadNews() {
-        const candidates = ["./news.json", "../news.json", "/news.json"];
-        let data = null;
-
-        for (const url of candidates) {
-          try {
-            const res = await fetch(`${url}?t=${Date.now()}`, { cache: "no-store" });
-            if (!res.ok) continue;
-            const json = await res.json();
-            if (Array.isArray(json)) { data = json; break; }
-          } catch (_) {}
-        }
-
-        if (!data) {
-          statusText.textContent = "Gagal memuatkan news.json.";
-          renderEmpty("Tiada data berita sahih ditemui. Tiada fallback palsu dipaparkan.");
-          return;
-        }
-
-        allItems = data
-          .map((it) => {
-            const _sources = getSafeSources(it || {});
-            return {
-              title: typeof it.title === "string" ? it.title.trim() : "",
-              summary: typeof it.summary === "string" ? it.summary.trim() : "",
-              editor: typeof it.editor === "string" && it.editor.trim() ? it.editor.trim() : "ALI",
-              published_at: it.published_at || "",
-              _category: inferCategory(it),
-              _sources
-            };
-          })
-          .filter((it) => it.title && it._sources.length > 0);
-
-        statusText.textContent = "Disambung terus ke news.json (3 sumber setiap berita • Editor: ALI).";
-        render();
-      }
-
-      loadNews();
+      render();
     })();
   </script>
+  <script id="sm-poster-upgrader">
+    (function () {
+      const articles = Array.from(document.querySelectorAll('article'));
+      if (!articles.length) return;
+
+      function pickTheme(text) {
+        const t = text.toLowerCase();
+        if (/serangan|siber|amaran|tipu|scam|bahaya|larang|tamat|terjejas|kenaikan|naik harga|dilarang/.test(t)) return 'sm-poster-alert';
+        if (/ev|kereta|auto|byd|gac|aion|tesla|dashcam|70mai|ddpai|sscus/.test(t)) return 'sm-poster-ev';
+        if (/phone|iphone|android|honor|huawei|samsung|oppo|tecno|infinix|pixel|xiaomi|telefon|kamera/.test(t)) return 'sm-poster-phone';
+        if (/ai|cloud|cip|semikonduktor|data|google|gemini|claude|openai|siber/.test(t)) return 'sm-poster-ai';
+        return 'sm-poster-gadget';
+      }
+
+      function pickPill(article, text) {
+        const t = text.toLowerCase();
+        if (/serangan|siber|amaran|larang|terjejas|dilarang/.test(t)) return 'Isu & Amaran';
+        const badge = article.querySelector('span');
+        if (badge && badge.textContent.trim().length > 1 && badge.textContent.trim().length <= 22) {
+          return badge.textContent.trim();
+        }
+        return 'Berita Tech';
+      }
+
+      function pickKeyFact(text) {
+        const rm = text.match(/RM\s?[\d,]+(?:\.\d+)?/i);
+        if (rm) return rm[0].replace(/\s+/, '');
+        const sgd = text.match(/SGD\s?[\d,]+/i);
+        if (sgd) return sgd[0].replace(/\s+/, '');
+        const num = text.match(/\b\d{1,3}(?:,\d{3})+\b/);
+        if (num) return num[0];
+        const yr = text.match(/\b202[6-9]\b/);
+        if (yr) return yr[0];
+        return 'TERKINI';
+      }
+
+      articles.forEach((article, idx) => {
+        if (article.querySelector('.sm-poster-16x9')) return;
+
+        const heading = article.querySelector('h2, h3');
+        if (!heading) return;
+
+        const titleText = heading.textContent.trim();
+        const fullText = article.textContent || titleText;
+        const themeClass = pickTheme(fullText);
+        const pillText = pickPill(article, fullText);
+        const factText = pickKeyFact(titleText);
+
+        // Sokongan Fasa 2: guna data-image jika disediakan
+        const optImg = article.getAttribute('data-image');
+
+        const poster = document.createElement('div');
+        poster.className = `sm-poster-16x9 ${themeClass} mb-3 sm:mb-0`;
+
+        if (optImg) {
+          poster.innerHTML = `
+            <img src="${optImg}" alt="${titleText.replace(/"/g, '&quot;')}" class="sm-poster-img" loading="lazy" />
+            <span class="sm-poster-pill">${pillText}</span>
+          `;
+        } else {
+          const shortTitle = titleText.length > 62 ? titleText.slice(0, 59).trim() + '…' : titleText;
+          poster.innerHTML = `
+            <span class="sm-poster-pill">${pillText}</span>
+            <div class="sm-poster-headline">${shortTitle}</div>
+          `;
+        }
+
+        // Cari kotak visual lama dalam kad artikel (jika ada) dan ganti; jika tiada, letak di atas
+        const firstDiv = article.querySelector(':scope > div');
+        if (firstDiv && !firstDiv.querySelector('h2, h3')) {
+          firstDiv.replaceWith(poster);
+        } else {
+          article.prepend(poster);
+        }
+
+        // Artikel pertama kekal featured besar, selebihnya compact mendatar di desktop/tablet
+        if (idx > 0) {
+          article.classList.add('sm-news-compact');
+        }
+      });
+    })();
+  </script>
+  <script id="sm-article-linker">
+    (function () {
+      const SLUGS = {
+        1: 'berita/semikonduktor-pulau-pinang-cip-ai-2026.html',
+        2: 'berita/serangan-siber-maybank2u-sg-2026.html',
+        3: 'berita/serangan-siber-sistem-tiket-matta.html',
+        4: 'berita/malaysia-airlines-larang-power-bank-100wh-2027.html',
+        5: 'berita/meta-denda-25-juta-itali-data-pilihan-raya.html',
+        6: 'berita/had-rm10000-transaksi-digital-bank-malaysia.html',
+        7: 'berita/akta-jenayah-siber-2026-deepfake-ai.html',
+        8: 'berita/megaspeed-singapura-pelayan-cip-nvidia.html',
+        9: 'berita/caj-mdr-tng-ewallet-2027-samenta.html',
+        10: 'berita/akta-eksport-cip-ai-as-ecma-2027.html',
+        11: 'berita/china-draf-undang-undang-ai-81-perkara.html',
+        12: 'berita/google-gemini-sekatan-kriptografi.html',
+        13: 'berita/serangan-siber-vodafone-uk-2026.html',
+        14: 'berita/cloudflare-lonjakan-serangan-ejen-ai.html',
+        15: 'berita/lytron-le-70-pro-malaysia-rm4888.html',
+        16: 'berita/pusat-data-malaysia-pue-tenaga-boleh-baharu.html',
+        17: 'berita/byd-sealion-8-ev-malaysia-harga-spesifikasi.html',
+        18: 'berita/att-bayar-as59-juta-kebocoran-data.html',
+        19: 'berita/kebocoran-data-doordash-273-juta-pengguna.html',
+        20: 'berita/u-mobile-ultra5g-tamatkan-dnb.html'
+      };
+      const cards = Array.from(document.querySelectorAll('#newsGrid article.card'));
+      cards.forEach((card, idx) => {
+        const href = SLUGS[idx + 1];
+        if (!href) return;
+        const hLink = card.querySelector('h2 a');
+        if (hLink) {
+          hLink.href = href;
+          hLink.removeAttribute('target');
+          hLink.removeAttribute('rel');
+        }
+        const poster = card.querySelector('.sm-poster-16x9');
+        if (poster) {
+          poster.style.cursor = 'pointer';
+          poster.addEventListener('click', () => { window.location.href = href; });
+        }
+      });
+    })();
+  </script>
+  <script id="sm-fullcard-clicker">
+    (function () {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+
+      function attachCardClicks() {
+        grid.querySelectorAll('article.card').forEach(card => {
+          if (card.dataset.clickBound) return;
+          card.dataset.clickBound = '1';
+          const hLink = card.querySelector('h2 a');
+          if (!hLink) return;
+          const targetHref = hLink.getAttribute('href');
+          if (!targetHref) return;
+
+          card.style.cursor = 'pointer';
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.source-link')) return;
+            window.location.href = targetHref;
+          });
+        });
+      }
+
+      const observer = new MutationObserver(attachCardClicks);
+      observer.observe(grid, { childList: true });
+      attachCardClicks();
+    })();
+  </script>
+  <!-- Slot Banner Kiri & Kanan Desktop (≥1440px) — Sedia tukar kepada kod AdSense -->
+  <aside class="sm-ad-rail sm-ad-rail-left" aria-label="Ruang Iklan Kiri">
+    <span class="sm-ad-tag">Pilihan Editor</span>
+    <div>
+      <div class="sm-ad-title">Gajet Promo Suib Farouk</div>
+      <div class="sm-ad-desc">Lihat senarai gajet &amp; aksesori terbaik yang kami uji.</div>
+    </div>
+        <div class="sm-ad-qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=6&data=https%3A%2F%2Fcollshp.com%2Fsuibfarouk%3Fview%3Dstorefront" alt="Imbas QR Shopee Showcase Suib Farouk" loading="lazy" />
+    </div>
+    <div class="sm-ad-note">(Scan di telefon / terbaik di app Shopee)</div>
+    <a class="sm-ad-cta" href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer">Buka Shopee</a>
+  </aside>
+
+  <aside class="sm-ad-rail sm-ad-rail-right" aria-label="Ruang Iklan Kanan">
+    <span class="sm-ad-tag">Shopee Showcase</span>
+    <div>
+      <div class="sm-ad-title">Cari Harga Promo Terkini</div>
+      <div class="sm-ad-desc">Kemas kini terus dari showcase rasmi Suib Media.</div>
+    </div>
+        <div class="sm-ad-qr">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&margin=6&data=https%3A%2F%2Fcollshp.com%2Fsuibfarouk%3Fview%3Dstorefront" alt="Imbas QR Shopee Showcase Suib Farouk" loading="lazy" />
+    </div>
+    <div class="sm-ad-note">(Scan di telefon / terbaik di app Shopee)</div>
+    <a class="sm-ad-cta" href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer">Lihat Promo</a>
+  </aside>
+
+  <!-- Slot Banner Bawah Mobile (Sticky Footer dengan butang tutup) -->
+  <div id="smAdStickyMobile" class="sm-ad-sticky-mobile" role="complementary" aria-label="Banner Promo">
+    <div class="sm-ad-sticky-text">Cari gajet harga promo? Terus ke Shopee Showcase Suib Farouk.</div>
+    <a class="sm-ad-sticky-btn" href="https://collshp.com/suibfarouk?view=storefront" target="_blank" rel="noopener noreferrer">Buka</a>
+    <button class="sm-ad-sticky-close" type="button" aria-label="Tutup banner" onclick="document.getElementById('smAdStickyMobile').remove();">&times;</button>
+  </div>
 </body>
 </html>
