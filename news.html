@@ -803,9 +803,9 @@
 
           const title = document.createElement("h2");
           const titleLink = document.createElement("a");
-          titleLink.href = item.sources[0].url;
-          titleLink.target = "_blank";
-          titleLink.rel = "noopener noreferrer";
+          titleLink.href = (item.local_url || item.url || (item.sources && item.sources[0] ? item.sources[0].url : "#"));
+          // titleLink buka tab sama untuk artikel lokal
+          // tiada rel luar untuk artikel lokal
           titleLink.textContent = item.title;
           title.appendChild(titleLink);
 
