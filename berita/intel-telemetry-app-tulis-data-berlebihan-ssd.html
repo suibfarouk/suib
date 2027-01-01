@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ms">
 <head>
   <meta charset="utf-8" />
@@ -30,6 +30,95 @@
     .sources li { margin-bottom:4px; }
     footer { border-top:1px solid var(--border); padding:24px 0 36px; text-align:center; color:var(--muted); font-size:13px; }
   </style>
+<style id="sm-editorial-theme">
+  :root {
+    --bg: #0b0d10;
+    --surface: #14181f;
+    --border: #232a35;
+    --text: #e6eaf0;
+    --muted: #98a2b3;
+    --accent: #ff6b2b;
+    --link: #ff8c52;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+  a {
+    color: var(--link);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 140, 82, 0.35);
+    transition: opacity 0.15s ease;
+  }
+  a:hover { opacity: 0.85; border-bottom-color: var(--accent); }
+  body > a:first-of-type, nav a {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(255, 107, 43, 0.1);
+    border: 1px solid rgba(255, 107, 43, 0.25);
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(1.65rem, 4vw, 2.25rem);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 12px 0 14px;
+  }
+  h2, h3 {
+    color: #f3f5f8;
+    margin-top: 28px;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  p {
+    margin: 0 0 18px;
+    color: #d8dee6;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+  }
+  .meta, small {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  ul, ol {
+    padding-left: 22px;
+    margin: 0 0 18px;
+    color: #d8dee6;
+  }
+  li { margin-bottom: 8px; }
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    body { padding: 18px 16px 48px; font-size: 15.5px; line-height: 1.7; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -45,7 +134,7 @@
       <h1>Aplikasi Telemetri Intel Dikesan Tulis Data Berlebihan Sehingga 11.5GB Sehari ke SSD</h1>
       <p>Selepas AMD dan NVIDIA berdepan pepijat penulisan data berlebihan pada storan SSD sebelum ini, kini giliran Intel pula mendapat perhatian komuniti PC. Seorang pengguna di forum komuniti mendedahkan bahawa aplikasi telemetri pilihan iaitu Intel Computing Improvement Program (yang boleh dipasang bersama Intel Driver &amp; Support Assistant) dikesan menulis semula data secara melampau ke dalam SSD komputer riba.</p>
 <h2>Fail Kecil Jadi 11.5GB Dalam 24 Jam</h2>
-<p>Pengguna tersebut mendapati dua fail bersaiz asal 96.9MB dan 45.4MB ditulis semula berulang kali sepanjang hari. Dalam tempoh 24 jam sahaja, fail pertama mencatatkan jumlah penulisan sebanyak 7.98GB manakala fail kedua mencecah 2.81GB — secara keseluruhan menghampiri 11.5GB sehari hanya untuk fail log bersaiz kecil.</p>
+<p>Pengguna tersebut mendapati dua fail bersaiz asal 96.9MB dan 45.4MB ditulis semula berulang kali sepanjang hari. Dalam tempoh 24 jam sahaja, fail pertama mencatatkan jumlah penulisan sebanyak 7.98GB manakala fail kedua mencecah 2.81GB - secara keseluruhan menghampiri 11.5GB sehari hanya untuk fail log bersaiz kecil.</p>
 <p>Walaupun isu ini dikesan ketika komputer riba berkenaan menjalankan mesin maya (virtual machine), pengguna tersebut menunjukkan bahawa jumlah penulisan data itu sebenarnya boleh dikurangkan sehingga 97% sekiranya aplikasi menyimpan bacaan di dalam memori terlebih dahulu sebelum menulis ke SSD secara berkala.</p>
 <h2>Apa Pengguna Komputer Riba Perlu Buat?</h2>
 <p>Setiap SSD mempunyai had ketahanan kitaran tulis (TBW). Jika anda tidak memerlukan fungsi penghantaran data telemetri kepada Intel, anda boleh menyemak senarai aplikasi terpasang di Windows dan menyahpasang Intel Computing Improvement Program bagi menjaga jangka hayat SSD komputer riba anda untuk jangka masa panjang.</p>
