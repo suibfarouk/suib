@@ -173,6 +173,102 @@
   }
 }
 </style>
+<style id="suib-mediakit-fix">
+@keyframes suibRippleShopee {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(238, 77, 45, 0.72),
+      0 0 18px rgba(238, 77, 45, 0.42);
+  }
+  70% {
+    box-shadow:
+      0 0 0 18px rgba(238, 77, 45, 0),
+      0 0 24px rgba(238, 77, 45, 0.28);
+  }
+  100% {
+    box-shadow:
+      0 0 0 22px rgba(238, 77, 45, 0),
+      0 0 18px rgba(238, 77, 45, 0.38);
+  }
+}
+@keyframes suibRippleWhatsApp {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(37, 211, 102, 0.72),
+      0 0 18px rgba(37, 211, 102, 0.42);
+  }
+  70% {
+    box-shadow:
+      0 0 0 18px rgba(37, 211, 102, 0),
+      0 0 24px rgba(37, 211, 102, 0.28);
+  }
+  100% {
+    box-shadow:
+      0 0 0 22px rgba(37, 211, 102, 0),
+      0 0 18px rgba(37, 211, 102, 0.38);
+  }
+}
+@keyframes suibSheenSweep {
+  0%, 62%  { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+  72%      { opacity: 0.45; }
+  100%     { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+}
+.suib-cta-orange,
+.suib-cta-green {
+  position: relative !important;
+  overflow: hidden !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .24) !important;
+  transition: transform .18s ease, filter .18s ease !important;
+}
+.suib-cta-orange::before,
+.suib-cta-green::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 45% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.55), rgba(255,255,255,0)) !important;
+  pointer-events: none !important;
+  animation: suibSheenSweep 3.4s ease-in-out infinite !important;
+}
+.suib-cta-orange {
+  background: #EE4D2D !important;
+  border: 1px solid #EE4D2D !important;
+  animation: suibRippleShopee 2s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+}
+.suib-cta-orange:hover {
+  background: #F1583A !important;
+  transform: translateY(-2px) !important;
+}
+.suib-cta-green {
+  background: #25D366 !important;
+  border: 1px solid #25D366 !important;
+  animation: suibRippleWhatsApp 2s cubic-bezier(0.22, 1, 0.36, 1) infinite !important;
+  animation-delay: 0.35s !important;
+}
+.suib-cta-green:hover {
+  background: #2BE470 !important;
+  transform: translateY(-2px) !important;
+}
+.suib-cta-green::before {
+  animation-delay: 0.8s !important;
+}
+.suib-cta-orange svg, .suib-cta-green svg {
+  color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+@media (min-width: 900px) {
+  .hero, section.hero, main > section:first-of-type {
+    min-height: auto !important;
+    padding-top: 236px !important;
+    padding-bottom: 112px !important;
+  }
+}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-[#EE4D2D]/30 selection:text-white">
   <div class="relative min-h-screen w-full overflow-x-clip">
