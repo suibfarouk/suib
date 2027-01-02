@@ -120,6 +120,59 @@
   }
 }
 </style>
+<style id="suib-mediakit-fix">
+@keyframes suibHeartbeatShopee {
+  0%, 100% { box-shadow: 0 0 12px rgba(238, 77, 45, .40), 0 0 24px rgba(238, 77, 45, .18); }
+  14%      { box-shadow: 0 0 28px rgba(238, 77, 45, .92), 0 0 56px rgba(238, 77, 45, .52); }
+  28%      { box-shadow: 0 0 14px rgba(238, 77, 45, .45), 0 0 26px rgba(238, 77, 45, .20); }
+  42%      { box-shadow: 0 0 32px rgba(238, 77, 45, .98), 0 0 64px rgba(238, 77, 45, .58); }
+  70%      { box-shadow: 0 0 12px rgba(238, 77, 45, .40), 0 0 24px rgba(238, 77, 45, .18); }
+}
+@keyframes suibHeartbeatWhatsApp {
+  0%, 100% { box-shadow: 0 0 12px rgba(37, 211, 102, .40), 0 0 24px rgba(37, 211, 102, .18); }
+  14%      { box-shadow: 0 0 28px rgba(37, 211, 102, .92), 0 0 56px rgba(37, 211, 102, .52); }
+  28%      { box-shadow: 0 0 14px rgba(37, 211, 102, .45), 0 0 26px rgba(37, 211, 102, .20); }
+  42%      { box-shadow: 0 0 32px rgba(37, 211, 102, .98), 0 0 64px rgba(37, 211, 102, .58); }
+  70%      { box-shadow: 0 0 12px rgba(37, 211, 102, .40), 0 0 24px rgba(37, 211, 102, .18); }
+}
+.suib-cta-orange {
+  background: #EE4D2D !important;
+  color: #FFFFFF !important;
+  border: 1px solid #EE4D2D !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .20) !important;
+  animation: suibHeartbeatShopee 1.7s ease-in-out infinite !important;
+}
+.suib-cta-orange:hover {
+  background: #F1583A !important;
+  color: #FFFFFF !important;
+}
+.suib-cta-green {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #25D366 !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
+  animation: suibHeartbeatWhatsApp 1.7s ease-in-out infinite !important;
+}
+.suib-cta-green:hover {
+  background: #2BE470 !important;
+  color: #FFFFFF !important;
+}
+.suib-cta-orange svg, .suib-cta-green svg {
+  color: #FFFFFF !important;
+  fill: currentColor !important;
+}
+@media (min-width: 900px) {
+  .hero, section.hero, main > section:first-of-type {
+    min-height: auto !important;
+    padding-top: 236px !important;
+    padding-bottom: 112px !important;
+  }
+}
+</style>
 </head>
 <body class="font-sans antialiased selection:bg-[#EE4D2D]/30 selection:text-white">
   <div class="relative min-h-screen w-full overflow-x-clip">
